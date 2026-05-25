@@ -1,0 +1,123 @@
+========================================================================
+STEP 4.2b — RESTRICTED VAR RESULTS
+Thesis: US Financial Narrative Transmission to Colombian Markets
+========================================================================
+
+
+────────────────────────────────────────────────────────────────────────
+SPEC 1 (Trivariate)
+Variables: ['sent_mean', 'sp500_ret', 'colcap_ret']
+N=1637  |  Optimal lag=1
+Stable: True  |  Max eigenvalue modulus: 17.245726
+
+Equation R²:
+  sent_mean             : 0.0328
+  sp500_ret             : 0.0040
+  colcap_ret            : 0.0213
+
+Granger Causality:
+  Cause → Effect                          Chi²   df        p  sig
+  ────────────────────────────────────────────────────────────
+  sent_mean → sp500_ret                  0.059    1   0.8081  
+  sent_mean → colcap_ret                 1.544    1   0.2141  
+  sp500_ret → sent_mean                  4.896    1   0.0269  **
+  sp500_ret → colcap_ret                18.954    1   0.0000  ***
+  colcap_ret → sent_mean                 0.000    1   0.9943  
+  colcap_ret → sp500_ret                 0.484    1   0.4868  
+
+IRF sent_mean → colcap_ret:
+  Day             IRF         CI_lo         CI_hi  Sig?
+  ───────────────────────────────────────────────────────
+  0         0.0006863     0.0000992     0.0012585 ***
+  1         0.0005983    -0.0001108     0.0012043
+  2         0.0000788    -0.0001181     0.0002548
+  3         0.0000159    -0.0000167     0.0000548
+  4         0.0000025    -0.0000033     0.0000107
+  5         0.0000004    -0.0000005     0.0000023
+  6         0.0000001    -0.0000001     0.0000005
+  7         0.0000000    -0.0000000     0.0000001
+  8         0.0000000    -0.0000000     0.0000000
+  9         0.0000000    -0.0000000     0.0000000
+  10        0.0000000    -0.0000000     0.0000000
+
+FEVD colcap_ret:
+  Variable                    h=1      h=5     h=10
+  ──────────────────────────────────────────────────
+  sent_mean                 0.25%    0.43%    0.43%
+  sp500_ret                17.53%   18.95%   18.95%
+  colcap_ret               82.22%   80.62%   80.62%
+
+────────────────────────────────────────────────────────────────────────
+SPEC 2 (Quadrivariate)
+Variables: ['sent_mean', 'vix_change', 'sp500_ret', 'colcap_ret']
+N=1637  |  Optimal lag=1
+Stable: True  |  Max eigenvalue modulus: 49.559436
+
+Equation R²:
+  sent_mean             : 0.0334
+  vix_change            : 0.0033
+  sp500_ret             : 0.0071
+  colcap_ret            : 0.0220
+
+Granger Causality:
+  Cause → Effect                          Chi²   df        p  sig
+  ────────────────────────────────────────────────────────────
+  sent_mean → vix_change                 0.953    1   0.3289  
+  sent_mean → sp500_ret                  0.089    1   0.7649  
+  sent_mean → colcap_ret                 1.612    1   0.2042  
+  vix_change → sent_mean                 1.063    1   0.3025  
+  vix_change → sp500_ret                 5.171    1   0.0230  **
+  vix_change → colcap_ret                1.259    1   0.2618  
+  sp500_ret → sent_mean                  0.477    1   0.4899  
+  sp500_ret → vix_change                 2.098    1   0.1475  
+  sp500_ret → colcap_ret                13.850    1   0.0002  ***
+  colcap_ret → sent_mean                 0.003    1   0.9579  
+  colcap_ret → vix_change                0.000    1   0.9843  
+  colcap_ret → sp500_ret                 0.317    1   0.5735  
+
+IRF sent_mean → colcap_ret:
+  Day             IRF         CI_lo         CI_hi  Sig?
+  ───────────────────────────────────────────────────────
+  0         0.0006965     0.0001042     0.0012519 ***
+  1         0.0005928    -0.0001144     0.0012004
+  2         0.0000947    -0.0001045     0.0002842
+  3         0.0000145    -0.0000197     0.0000561
+  4         0.0000024    -0.0000031     0.0000113
+  5         0.0000004    -0.0000005     0.0000022
+  6         0.0000001    -0.0000001     0.0000004
+  7         0.0000000    -0.0000000     0.0000001
+  8         0.0000000    -0.0000000     0.0000000
+  9         0.0000000    -0.0000000     0.0000000
+  10        0.0000000    -0.0000000     0.0000000
+
+FEVD colcap_ret:
+  Variable                    h=1      h=5     h=10
+  ──────────────────────────────────────────────────
+  sent_mean                 0.26%    0.44%    0.44%
+  vix_change               13.20%   13.71%   13.71%
+  sp500_ret                 4.81%    5.76%    5.76%
+  colcap_ret               81.73%   80.09%   80.09%
+
+
+────────────────────────────────────────────────────────────────────────
+CROSS-SPECIFICATION COMPARISON
+────────────────────────────────────────────────────────────────────────
+Metric                                               Spec1        Spec2
+──────────────────────────────────────────────────────────────────────
+N observations                                        1637         1637
+Optimal lag (AIC)                                        1            1
+STABLE?                                               True         True
+Max eigenvalue modulus                             17.2457      49.5594
+R²: colcap_ret                                      0.0213       0.0220
+R²: sp500_ret                                       0.0040       0.0071
+GC: sent→colcap p-val                               0.2141       0.2042
+GC: sp500→colcap p-val                              0.0000       0.0002
+IRF sent→colcap h=0                               0.000686     0.000696
+IRF sent→colcap h=1                               0.000598     0.000593
+IRF sent→colcap cum(0-10)                         0.001382     0.001401
+FEVD sent_mean h=1 (%)                              0.249%       0.257%
+FEVD sent_mean h=5 (%)                              0.433%       0.438%
+FEVD sent_mean h=10 (%)                             0.433%       0.438%
+FEVD sp500 h=10 (%)                                18.951%       5.761%
+FEVD vix_change h=10 (%)                               N/A      13.715%
+GC: vix→colcap p-val                                   N/A       0.2618

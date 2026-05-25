@@ -1,0 +1,35 @@
+variable,vif,flag,action,scope
+sent_shock_intensity,inf,HIGH,Consider dropping,full
+sent_neg_ratio,inf,HIGH,Consider dropping,full
+sp500_vol_30d,4.349,LOW,Keep,full
+fomc_release_day,3.353,LOW,Keep,full
+fomc_doc_hawkish,3.34,LOW,Keep,full
+vix_close,3.036,LOW,Keep,full
+sp500_ret,2.933,LOW,Keep,full
+sent_mean,2.869,LOW,Keep,full
+vix_change,2.749,LOW,Keep,full
+colcap_vol_30d,2.704,LOW,Keep,full
+co_on_interbank_diff,1.785,LOW,Keep,full
+fedfunds_diff,1.735,LOW,Keep,full
+sent_shock_dummy,1.374,LOW,Keep,full
+colcap_ret,1.312,LOW,Keep,full
+sent_std,1.25,LOW,Keep,full
+dxy_ret,1.215,LOW,Keep,full
+us10y_yield_diff,1.188,LOW,Keep,full
+brent_ret,1.145,LOW,Keep,full
+co_10y_yield_diff,1.08,LOW,Keep,full
+usdcop_ret,1.03,LOW,Keep,full
+sent_neg_ratio,inf,HIGH,Consider dropping,sentiment_only
+sent_shock_intensity,inf,HIGH,Consider dropping,sentiment_only
+sent_mean,2.879,LOW,Keep,sentiment_only
+sent_shock_dummy,1.347,LOW,Keep,sentiment_only
+sent_std,1.25,LOW,Keep,sentiment_only
+fomc_doc_hawkish,1.005,LOW,Keep,sentiment_only
+vix_close,2.929,LOW,Keep,us_controls
+sp500_vol_30d,2.849,LOW,Keep,us_controls
+sp500_ret,2.828,LOW,Keep,us_controls
+vix_change,2.705,LOW,Keep,us_controls
+dxy_ret,1.189,LOW,Keep,us_controls
+us10y_yield_diff,1.177,LOW,Keep,us_controls
+brent_ret,1.095,LOW,Keep,us_controls
+fedfunds_diff,1.006,LOW,Keep,us_controls

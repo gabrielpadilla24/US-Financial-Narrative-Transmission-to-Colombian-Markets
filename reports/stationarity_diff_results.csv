@@ -1,0 +1,7 @@
+variable,group,n_obs,conclusion,action,parent_var,adf_stat,adf_pval,adf_lags,adf_nobs,adf_cv1,adf_cv5,adf_cv10,adf_stationary,kpss_stat,kpss_pval,kpss_lags,kpss_cv1,kpss_cv5,kpss_cv10,kpss_stationary
+us10y_yield_diff,B,1733,I(0) confirmed (diff),Use _diff version,us10y_yield,-30.8399,0.0,1,1731,-3.434,-2.863,-2.568,True,0.2154,0.1,1,0.739,0.463,0.347,True
+us2y_yield_diff,B,1733,I(0) confirmed (diff),Use _diff version,us2y_yield,-25.7907,0.0,2,1730,-3.434,-2.863,-2.568,True,0.4182,0.0693,4,0.739,0.463,0.347,True
+yield_spread_10y2y_diff,B,1733,I(0) confirmed (diff),Use _diff version,yield_spread_10y2y,-23.2675,0.0,3,1729,-3.434,-2.863,-2.568,True,0.2027,0.1,19,0.739,0.463,0.347,True
+fedfunds_diff,B,1759,Weak evidence I(0) (diff),Use _diff version,fedfunds,-41.9109,0.0,0,1758,-3.434,-2.863,-2.568,True,0.5236,0.0363,0,0.739,0.463,0.347,False
+co_10y_yield_diff,D,1738,I(0) confirmed (diff),Use _diff version,co_10y_yield,-41.6908,0.0,0,1737,-3.434,-2.863,-2.568,True,0.0946,0.1,1,0.739,0.463,0.347,True
+co_on_interbank_diff,D,1738,Weak evidence I(0) (diff),Use _diff version,co_on_interbank,-7.2321,0.0,20,1717,-3.434,-2.863,-2.568,True,0.5513,0.0301,1,0.739,0.463,0.347,False

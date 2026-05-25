@@ -1,0 +1,177 @@
+====================================================================
+ DERIVED VARIABLES & OUTLIER FLAGGING REPORT
+====================================================================
+
+-- TASK 1: ROLLING 30-DAY VOLATILITIES (annualised) ------------------
+  Method: 30-day rolling std of daily returns * sqrt(252)
+  min_periods=20 to avoid excessive warmup NaN
+  Colombian vol: holiday-fill days masked before rolling, then ffilled
+
+  Series               NaN (warmup)  Spot check 2020-03-16
+  sp500_vol_30d                  20                 0.6575
+  colcap_vol_30d                 22                 0.6052
+  usdcop_vol_30d                 22                 0.2985
+
+-- TASK 2: YIELD SPREAD --------------------------------------------------
+  Recomputed: yield_spread_10y2y = us10y_yield - us2y_yield
+  Valid observations  : 1,747
+  Inverted curve days : 543
+  Inversion period    : 2019-08-27 -> 2024-09-05
+  Peak inversion      : 2023-07-03  -1.0800%
+
+  First 5 spread values:
+    2019-01-02    +0.1600%
+    2019-01-03    +0.1700%
+    2019-01-04    +0.1700%
+    2019-01-07    +0.1700%
+    2019-01-08    +0.1500%
+
+  Last 5 spread values:
+    2025-12-24    +0.6800%
+    2025-12-26    +0.6800%
+    2025-12-29    +0.6700%
+    2025-12-30    +0.6900%
+    2025-12-31    +0.7100%
+
+-- TASK 3: OUTLIER FLAGS (rolling 252-day, threshold 3.5 sigma) ----------
+  Series               Outliers  Dates and values
+
+  sp500_ret  (23 outliers)
+    2019-08-05  -0.030535  (-3.05%)
+    2019-08-14  -0.030014  (-3.00%)
+    2020-02-24  -0.033728  (-3.37%)
+    2020-02-25  -0.030771  (-3.08%)
+    2020-02-27  -0.045951  (-4.60%)
+    2020-03-02  +0.042395  (+4.24%)
+    2020-03-04  +0.041174  (+4.12%)
+    2020-03-09  -0.081313  (-8.13%)
+    2020-03-10  +0.050451  (+5.05%)
+    2020-03-11  -0.049977  (-5.00%)
+    2020-03-12  -0.100569  (-10.06%)
+    2020-03-13  +0.082028  (+8.20%)
+    2020-03-16  -0.115887  (-11.59%)
+    2020-03-24  +0.086731  (+8.67%)
+    2022-04-29  -0.037656  (-3.77%)
+    2022-05-18  -0.041147  (-4.11%)
+    2022-11-10  +0.053497  (+5.35%)
+    2024-08-05  -0.029556  (-2.96%)
+    2024-12-18  -0.030257  (-3.03%)
+    2025-04-03  -0.050537  (-5.05%)
+    2025-04-04  -0.060327  (-6.03%)
+    2025-04-09  +0.099863  (+9.99%)
+    2025-04-10  -0.044808  (-4.48%)
+
+  colcap_ret  (17 outliers)
+    2020-03-09  -0.092867  (-9.29%)
+    2020-03-11  -0.042182  (-4.22%)
+    2020-03-12  -0.096081  (-9.61%)
+    2020-03-16  -0.158494  (-15.85%)
+    2020-03-18  -0.106543  (-10.65%)
+    2020-03-25  +0.133384  (+13.34%)
+    2020-03-26  +0.116412  (+11.64%)
+    2021-01-25  +0.088030  (+8.80%)
+    2021-01-26  -0.107180  (-10.72%)
+    2022-05-09  -0.043756  (-4.38%)
+    2022-05-31  +0.048481  (+4.85%)
+    2022-07-14  -0.051566  (-5.16%)
+    2022-11-01  +0.059946  (+5.99%)
+    2025-03-04  -0.031749  (-3.17%)
+    2025-04-08  -0.035005  (-3.50%)
+    2025-04-30  -0.047255  (-4.73%)
+    2025-12-30  -0.047742  (-4.77%)
+
+  usdcop_ret  (8 outliers)
+    2019-08-27  +0.041964  (+4.20%)
+    2020-03-10  +0.058400  (+5.84%)
+    2020-03-16  +0.060104  (+6.01%)
+    2022-06-02  -0.029702  (-2.97%)
+    2022-07-12  +0.035215  (+3.52%)
+    2022-07-18  -0.030067  (-3.01%)
+    2022-09-08  -0.044781  (-4.48%)
+    2025-04-08  +0.049141  (+4.91%)
+
+  dxy_ret  (13 outliers)
+    2020-03-09  -0.011003  (-1.10%)
+    2020-03-10  +0.015786  (+1.58%)
+    2020-03-13  +0.013047  (+1.30%)
+    2020-03-17  +0.015076  (+1.51%)
+    2020-03-18  +0.015742  (+1.57%)
+    2020-03-19  +0.015693  (+1.57%)
+    2020-03-26  -0.016262  (-1.63%)
+    2022-06-16  -0.014656  (-1.47%)
+    2022-11-10  -0.021394  (-2.14%)
+    2024-11-06  +0.016019  (+1.60%)
+    2025-03-06  -0.016016  (-1.60%)
+    2025-04-03  -0.016903  (-1.69%)
+    2025-04-10  -0.019925  (-1.99%)
+
+  brent_ret  (18 outliers)
+    2019-09-16  +0.110701  (+11.07%)
+    2020-03-06  -0.117588  (-11.76%)
+    2020-03-09  -0.255175  (-25.52%)
+    2020-03-12  -0.104877  (-10.49%)
+    2020-03-16  -0.142028  (-14.20%)
+    2020-03-18  -0.204811  (-20.48%)
+    2020-03-30  -0.154225  (-15.42%)
+    2020-03-31  -0.256389  (-25.64%)
+    2020-04-02  +0.301613  (+30.16%)
+    2020-04-03  +0.184049  (+18.40%)
+    2020-04-09  -0.220471  (-22.05%)
+    2020-04-21  -0.643699  (-64.37%)
+    2020-04-22  +0.412023  (+41.20%)
+    2021-11-26  -0.129429  (-12.94%)
+    2022-03-09  -0.133124  (-13.31%)
+    2025-04-03  -0.063168  (-6.32%)
+    2025-06-13  +0.070310  (+7.03%)
+    2025-06-24  -0.072660  (-7.27%)
+
+-- TASK 4: NaN AUDIT -----------------------------------------------------
+  Column                          NaN      %  Status         Reason
+  --------------------------------------------------------------------------------
+  sp500_close                       0   0.0%  OK-expected    no NaN
+  sp500_ret                         1   0.1%  OK-expected    first-row pct-change
+  sp500_vol_30d                    20   1.1%  OK-expected    rolling warmup (20 rows)
+  vix_close                         0   0.0%  OK-expected    no NaN
+  vix_change                        1   0.1%  OK-expected    first-row pct-change
+  us2y_yield                       13   0.7%  OK-expected    sparse data gaps (13)
+  us2y_change                      27   1.5%  OK-expected    first-row + data gaps (27)
+  us10y_yield                      13   0.7%  OK-expected    sparse data gaps (13)
+  us10y_change                     27   1.5%  OK-expected    first-row + data gaps (27)
+  yield_spread_10y2y               13   0.7%  OK-expected    sparse data gaps (13)
+  fedfunds                          0   0.0%  OK-expected    no NaN
+  dxy_close                         0   0.0%  OK-expected    no NaN
+  dxy_ret                           1   0.1%  OK-expected    first-row pct-change
+  tw_dollar_close                   0   0.0%  OK-expected    no NaN
+  tw_dollar_ret                     1   0.1%  OK-expected    first-row pct-change
+  brent_close                      27   1.5%  OK-expected    data gaps (27)
+  brent_ret                        54   3.1%  OK-expected    first-row + data gaps (54)
+  colcap_close                      0   0.0%  OK-expected    no NaN
+  colcap_ret                      123   7.0%  OK-expected    co_holiday days + first row (123)
+  colcap_vol_30d                   22   1.2%  OK-expected    rolling warmup (22 rows)
+  usdcop_close                      0   0.0%  OK-expected    no NaN
+  usdcop_ret                      123   7.0%  OK-expected    co_holiday days + first row (123)
+  usdcop_vol_30d                   22   1.2%  OK-expected    rolling warmup (22 rows)
+  co_10y_yield                     21   1.2%  OK-expected    sparse early data (21)
+  co_10y_change                   142   8.1%  OK-expected    holiday gaps + sparse data (142)
+  co_on_interbank                  21   1.2%  OK-expected    sparse early data (21)
+  co_on_interbank_change          142   8.1%  OK-expected    holiday gaps + sparse data (142)
+  fomc_rate_decision            1,702  96.7%  OK-expected    non-statement days (1,702)
+
+  AUDIT RESULT: All NaN values are expected. No warnings.
+
+-- TASK 5: OUTPUT ---------------------------------------------------------
+  calendar_master.csv  : 1,760 rows x 37 columns
+  New columns added    : sp500_vol_30d (recomputed), colcap_vol_30d
+                         (recomputed), usdcop_vol_30d (recomputed),
+                         yield_spread_10y2y (recomputed),
+                         sp500_ret_outlier, colcap_ret_outlier,
+                         usdcop_ret_outlier, dxy_ret_outlier,
+                         brent_ret_outlier
+
+-- NEXT STEP --------------------------------------------------------------
+  Step 2.1: FinBERT sentiment scoring pipeline
+    corpus_clean.csv -> daily sentiment score (Guardian)
+    fomc_paragraphs.csv -> daily sentiment score (FOMC)
+    Merge onto calendar_master.csv by date
+
+====================================================================

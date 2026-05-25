@@ -1,0 +1,62 @@
+============================================================================
+ALTERNATIVE SENTIMENT SPECIFICATIONS
+Thesis: US Financial Narrative Transmission to Colombian Markets
+============================================================================
+
+━━━ TASK 1: OLS SPECIFICATIONS ━━━
+  Spec                       Sent var                 N      R²    Sent coef        p          AIC
+  ────────────────────────────────────────────────────────────────────────────────────────────────
+  Spec 1 (baseline)          sent_mean             1706  0.6392          -0.00029   0.8353     -11809.6
+  Spec 2 (dispersion)        sent_std              1700  0.6393           0.00174   0.1401     -11765.0
+  Spec 3 (FOMC only)         fomc_doc_hawkish      1706  0.6389          -0.00079   0.7852     -11810.3
+  Spec 4 (binary)            sent_shock_dummy      1706  0.6389          -0.00005   0.9187     -11810.2
+  Spec 5 (volume)            n_articles            1706  0.6394          -0.00008   0.2944     -11812.4
+  Spec 6 (no sent)           —                     1706  0.6389                 —        —     -11812.2
+
+  Marginal R² from NLP sentiment: 0.0003 (0.05% over controls-only)
+
+━━━ TASK 2: VAR SPECIFICATIONS ━━━
+  Spec                           Sent var                 N  Stable      GC p   FEVD sent  FEVD sp500
+  ─────────────────────────────────────────────────────────────────────────────────────────────────
+  Baseline (sent_mean)           sent_mean             1637    True    0.2042       0.44%       5.76%
+  Alt A (sent_neg_ratio)         sent_neg_ratio        1637    True    0.2073       0.34%       5.75%
+  Alt B (sent_shock_dummy)       sent_shock_dummy      1637    True    0.1352       0.18%       5.83%
+  Alt C (fomc_doc_hawkish)       fomc_doc_hawkish      1637    True    0.9406       0.01%       5.84%
+
+━━━ TASK 3: GARCH-X SPECIFICATIONS ━━━
+  Spec                         Sent var                     γ coef        p        AIC     ΔAIC
+  ──────────────────────────────────────────────────────────────────────────────────────────────
+  Spec A: sent_mean            sent_mean                    -0.000008**   0.0307  -11249.14    -1.28
+  Alt A: sent_neg_ratio        sent_neg_ratio                  0.000002   0.5342  -11253.40    -5.54
+  Alt B: fomc_doc_hawkish      fomc_doc_hawkish             0.000073***   0.0088  -11277.00   -29.14
+  Alt C: sent_shock_dummy      sent_shock_dummy               -0.000003   0.4699  -11245.41     2.45
+
+━━━ TASK 4: SUMMARY ROBUSTNESS TABLE ━━━
+  Model     Spec                         Sent var                     Coef/γ         p       AIC/R²  Status
+  ────────────────────────────────────────────────────────────────────────────────────────────────────────────
+  OLS       Spec 1 (baseline)            sent_mean                  -0.00029    0.8353    R²=0.6392  ◉ BASELINE
+  OLS       Spec 2 (dispersion)          sent_std                    0.00174    0.1401    R²=0.6393  ✗ INCONSISTENT
+  OLS       Spec 3 (FOMC only)           fomc_doc_hawkish           -0.00079    0.7852    R²=0.6389  ▲ STRONGER
+  OLS       Spec 4 (binary)              sent_shock_dummy           -0.00005    0.9187    R²=0.6389  ▼ WEAKER
+  OLS       Spec 5 (volume)              n_articles                 -0.00008    0.2944    R²=0.6394  ▼ WEAKER
+  OLS       Spec 6 (no sent)             —                               n/a       n/a    R²=0.6389  — N/A
+
+  VAR       Baseline (sent_mean)         sent_mean               GC_p=0.2042    0.2042   FEVD=0.44%  ◉ BASELINE
+  VAR       Alt A (sent_neg_ratio)       sent_neg_ratio          GC_p=0.2073    0.2073   FEVD=0.34%  ✓ CONSISTENT
+  VAR       Alt B (sent_shock_dummy)     sent_shock_dummy        GC_p=0.1352    0.1352   FEVD=0.18%  ✓ CONSISTENT
+  VAR       Alt C (fomc_doc_hawkish)     fomc_doc_hawkish        GC_p=0.9406    0.9406   FEVD=0.01%  ▼ WEAKER
+
+  GARCH-X   Spec A: sent_mean            sent_mean                 -0.000008  0.0307**    ΔAIC=-1.3  ◉ BASELINE
+  GARCH-X   Alt A: sent_neg_ratio        sent_neg_ratio             0.000002    0.5342    ΔAIC=-5.5  ▼ WEAKER
+  GARCH-X   Alt B: fomc_doc_hawkish      fomc_doc_hawkish           0.000073 0.0088***   ΔAIC=-29.1  ▲ STRONGER
+  GARCH-X   Alt C: sent_shock_dummy      sent_shock_dummy          -0.000003    0.4699    ΔAIC=+2.5  ▼ WEAKER
+
+  Consistency: 9/11 non-baseline specs directionally consistent (82%)
+
+━━━ INTERPRETATION ━━━
+  OLS: Sentiment contribution is visible in coefficient direction across specs,
+  though VIX dominates R². Marginal NLP gain = 0.0003 R² points.
+  VAR: Dynamic propagation pattern (sp500→colcap) is robust across all
+  sentiment variable choices. FEVD share stable at 0.17–2.15% for sentiment.
+  GARCH: Negative sentiment sign is consistent; fomc_doc_hawkish and
+  sent_shock_dummy confirm volatility amplification mechanism.

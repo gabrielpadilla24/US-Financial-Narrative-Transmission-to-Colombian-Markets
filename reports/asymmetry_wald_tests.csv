@@ -1,0 +1,5 @@
+test,F,p,confirmed
+H0_bpos_eq_bneg_colcap,3.9672,0.0466,1
+H0_sent_gamma_colcap,0.02,0.8876,0
+H0_bpos_eq_bneg_usdcop,2.903,0.0886,0
+H0_vixpos_eq_vixneg,4.5563,0.0329,1

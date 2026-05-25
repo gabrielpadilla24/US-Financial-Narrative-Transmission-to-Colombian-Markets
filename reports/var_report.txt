@@ -1,0 +1,81 @@
+========================================================================
+VAR MODEL FORMATTED REPORT
+Thesis: US Financial Narrative Transmission to Colombian Markets
+========================================================================
+
+1. DATA SUMMARY
+   N = 1637 trading days  |  2019-01-03 to 2025-12-30
+   Variables (Cholesky): sent_mean, sent_neg_ratio, fomc_doc_hawkish, vix_change, sp500_ret, dxy_ret, colcap_ret
+
+2. OPTIMAL LAG ORDER
+   AIC=4  BIC=0  HQIC=1  FPE=4
+   Selected: 4 lag(s)  (BIC criterion)
+
+3. VAR STABILITY
+   STABLE — max eigenvalue modulus = 5.614264
+
+4. EQUATION R² SUMMARY
+   sent_mean             : R² = 0.1012
+   sent_neg_ratio        : R² = 0.0508
+   fomc_doc_hawkish      : R² = 0.0224
+   vix_change            : R² = 0.0265
+   sp500_ret             : R² = 0.0506
+   dxy_ret               : R² = 0.0474
+   colcap_ret            : R² = 0.0760
+
+5. GRANGER CAUSALITY
+   Test                                    Chi²   df        p  sig
+   ------------------------------------------------------------
+   sent_mean → sp500_ret                  0.783    4   0.9407  
+   sent_mean → colcap_ret                 1.468    4   0.8323  
+   sent_neg_ratio → colcap_ret            2.031    4   0.7300  
+   sp500_ret → colcap_ret                32.912    4   0.0000  ***
+   ALL → colcap_ret                      88.926   24   0.0000  ***
+
+6. IRF SUMMARY (key pairs)
+   sent_mean → colcap_ret  |  cum(0-10)=0.001534
+      h=0:    0.0005745
+      h=1:    0.0004506
+      h=2:    0.0001318
+      h=3:    0.0003449
+      h=5:   -0.0000054
+      h=10:    0.0000380
+   sent_mean → sp500_ret  |  cum(0-10)=0.000922
+      h=0:    0.0012760
+      h=1:   -0.0001088
+      h=2:    0.0000425
+      h=3:   -0.0002169
+      h=5:   -0.0000594
+      h=10:   -0.0000114
+   sent_neg_ratio → colcap_ret  |  cum(0-10)=-0.000731
+      h=0:   -0.0000357
+      h=1:   -0.0002757
+      h=2:   -0.0004441
+      h=3:    0.0001697
+      h=5:   -0.0001440
+      h=10:   -0.0000014
+   sent_neg_ratio → sp500_ret  |  cum(0-10)=-0.000444
+      h=0:   -0.0004304
+      h=1:    0.0000758
+      h=2:    0.0000509
+      h=3:   -0.0000812
+      h=5:   -0.0000584
+      h=10:   -0.0000004
+   sp500_ret → colcap_ret  |  cum(0-10)=0.002246
+      h=0:    0.0024945
+      h=1:    0.0012057
+      h=2:   -0.0001173
+      h=3:   -0.0011019
+      h=5:   -0.0002156
+      h=10:   -0.0000191
+
+7. FEVD — colcap_ret decomposition
+   Variable                    h=1      h=5     h=10
+   --------------------------------------------------
+   sent_mean                 0.18%    0.36%    0.37%
+   sent_neg_ratio            0.00%    0.17%    0.18%
+   fomc_doc_hawkish          0.01%    0.07%    0.08%
+   vix_change               13.66%   16.57%   16.61%
+   sp500_ret                 3.43%    4.55%    4.59%
+   dxy_ret                   0.26%    1.16%    1.16%
+   colcap_ret               82.46%   77.12%   77.02%

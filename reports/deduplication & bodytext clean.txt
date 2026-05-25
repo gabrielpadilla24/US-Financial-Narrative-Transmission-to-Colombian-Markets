@@ -1,0 +1,40 @@
+==============================================================
+  STEP 1.2 — DEDUPLICATION & BODYTEXT CLEANING REPORT
+==============================================================
+
+── INPUT ──────────────────────────────────────────────
+  Articles in corpus_filtered.csv   :  17,808
+
+── TASK 1: DEDUPLICATION ──────────────────────────────
+  1a  Exact duplicate id            :       0 removed
+  1b  Exact duplicate headline      :      25 removed
+  1c  Near-duplicate headline (≥0.85):     65 removed
+      (7-day sliding window, SequenceMatcher)
+  ─────────────────────────────────────────────────────
+  Total duplicates removed          :      90
+  Articles after deduplication      :  17,718
+
+── TASK 2: BODYTEXT CLEANING ──────────────────────────
+  Stubs removed (bodyText < 100 ch) :       2
+  Articles after stub removal       :  17,716
+
+── FINAL CORPUS ───────────────────────────────────────
+  FINAL clean corpus                :  17,716 articles
+  Total removed from 17,808         :      92
+
+── BODYTEXT QUALITY ───────────────────────────────────
+  Avg bodyText length BEFORE clean  :     8,311 chars
+  Avg bodyText length AFTER  clean  :     8,330 chars
+  Avg reduction                     :       -19 chars  (-0.2%)
+  Avg wordcount (final corpus)      :     1,374 words
+
+── YEAR DISTRIBUTION (final corpus) ───────────────────
+  2019: 2,015
+  2020: 2,731
+  2021: 2,159
+  2022: 3,156
+  2023: 2,514
+  2024: 2,285
+  2025: 2,856
+
+==============================================================

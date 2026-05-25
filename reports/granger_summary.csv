@@ -1,0 +1,25 @@
+cause,effect,n_obs,conclusion,best_lag,best_p
+sent_mean,sp500_ret,1759,no granger causality,2,0.7276
+sent_neg_ratio,sp500_ret,1759,no granger causality,1,0.6533
+sent_shock_intensity,sp500_ret,1759,no granger causality,1,0.6533
+sent_std,sp500_ret,1752,no granger causality,2,0.2924
+fomc_doc_hawkish,sp500_ret,1759,no granger causality,1,0.218
+sent_mean,sp500_vol_30d,1740,no granger causality,1,0.4573
+sent_neg_ratio,sp500_vol_30d,1740,no granger causality,1,0.5914
+sent_shock_intensity,sp500_vol_30d,1740,no granger causality,1,0.5914
+sent_mean,colcap_ret,1637,no granger causality,1,0.1276
+sent_neg_ratio,colcap_ret,1637,no granger causality,1,0.1182
+sent_shock_intensity,colcap_ret,1637,no granger causality,1,0.1182
+sp500_ret,colcap_ret,1637,GRANGER-CAUSES,1,0.0
+vix_change,colcap_ret,1637,GRANGER-CAUSES,2,0.0
+brent_ret,colcap_ret,1587,GRANGER-CAUSES,3,0.0001
+fedfunds_diff,colcap_ret,1637,GRANGER-CAUSES,2,0.0471
+sp500_ret,colcap_ret,1637,GRANGER-CAUSES,1,0.0
+sp500_ret,usdcop_ret,1637,GRANGER-CAUSES,1,0.0
+vix_change,colcap_ret,1637,GRANGER-CAUSES,2,0.0
+vix_change,usdcop_ret,1637,GRANGER-CAUSES,1,0.0
+dxy_ret,colcap_ret,1637,GRANGER-CAUSES,5,0.0105
+dxy_ret,usdcop_ret,1637,GRANGER-CAUSES,1,0.0
+brent_ret,colcap_ret,1587,GRANGER-CAUSES,3,0.0001
+fedfunds_diff,co_on_interbank_diff,1738,no granger causality,1,0.9953
+us10y_yield_diff,co_10y_yield_diff,1712,no granger causality,1,0.6856

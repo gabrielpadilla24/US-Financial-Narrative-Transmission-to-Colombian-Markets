@@ -1,0 +1,53 @@
+============================================================================
+FORMAL ASYMMETRY ANALYSIS
+Thesis: US Financial Narrative Transmission to Colombian Markets
+============================================================================
+
+━━━ TASK 1: SHOCK DIRECTION DUMMIES ━━━
+  Positive days (sp500 > 0): 978
+  Negative days (sp500 < 0): 779
+  Mean |return| positive    : 0.788%
+  Mean |return| negative    : 0.861%
+
+━━━ TASK 2: ASYMMETRIC TRANSMISSION — colcap_ret ━━━
+  Model 1 (symmetric): N=1637  R²=0.1701  AIC=-9656.3
+    sp500_ret  β=+0.37280  p=0.0000***
+  Model 2 (asymmetric): N=1637  R²=0.1923  AIC=-9696.8
+    β+ (pos days)=+0.27291  p=0.0065***
+    β- (neg days)=+0.67107  p=0.0000***
+    Wald H₀: β+=β-  F=3.967  p=0.0466**
+    Asymmetry: CONFIRMED
+  Model 3 (sentiment interaction): N=1637  R²=0.1923  AIC=-9694.8
+    γ+ (sent × pos)=+0.00171  p=0.3039
+    γ- (sent × neg)=+0.00131  p=0.5662
+    Wald H₀: γ+=γ-  F=0.020  p=0.8876
+
+━━━ TASK 3: ASYMMETRIC TRANSMISSION — usdcop_ret ━━━
+  Model U1 (symmetric): N=1637  R²=0.0037  AIC=-10476.7
+  Model U2 (asymmetric): N=1637  R²=0.0100  AIC=-10483.2
+    β+ (pos days)=+0.05110  p=0.4908
+    β- (neg days)=-0.11197  p=0.1121
+    Wald H₀: β+=β-  F=2.903  p=0.0886*
+    Asymmetry: NOT confirmed
+
+━━━ TASK 4: VIX ASYMMETRY ━━━
+  Model V1 (symmetric VIX): AIC=-9656.8
+  Model V2 (asymmetric VIX): AIC=-9687.8  ΔAIC=-31.0
+    β_vix+=-0.00136  p=0.0710*
+    β_vix-=+0.00085  p=0.0664*
+    Wald H₀: β_vix+=β_vix-  F=4.556  p=0.0329**
+    VIX asymmetry: CONFIRMED
+
+━━━ SUMMARY TABLE ━━━
+  Variable                         β+/β_pos     β-/β_neg    Wald p  Asymmetry?
+  ────────────────────────────────────────────────────────────────────────
+  sp500_ret → colcap               +0.27291     +0.67107   0.0466**  YES ** (2.46x)
+  sp500_ret → usdcop               +0.05110     -0.11197    0.0886*  marginal * (2.19x)
+  vix_change → colcap              -0.00136     +0.00085   0.0329**  YES ** (0.62x)
+
+━━━ INTERPRETATION ━━━
+  sp500 → colcap: asymmetry confirmed (Wald p=0.0466)
+  Negative US shocks transmit 2.46x more strongly to ColCap.
+  sp500 → usdcop: asymmetry NOT confirmed (Wald p=0.0886)
+  VIX asymmetry: confirmed (Wald p=0.0329)
+  Sentiment interaction: γ-=< γ+ (Wald p=0.8876) — no differential amplification

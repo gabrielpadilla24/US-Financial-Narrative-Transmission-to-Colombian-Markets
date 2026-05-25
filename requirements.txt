@@ -1,0 +1,12 @@
+pandas
+numpy
+scipy
+statsmodels
+scikit-learn
+transformers
+torch
+requests
+beautifulsoup4
+matplotlib
+seaborn
+jupyter

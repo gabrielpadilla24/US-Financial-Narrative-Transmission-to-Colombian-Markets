@@ -1,0 +1,212 @@
+========================================================================
+FINAL DATASET CONSTRUCTION
+Thesis: US Financial Narrative Transmission to Colombian Markets
+Source: master_sentiment_daily.csv  (1760 rows)
+Output: master_dataset_final.csv    (1760 rows × 52 cols)
+Date range: 2019-01-02 → 2025-12-31
+========================================================================
+
+TASK 1 — STATIONARITY TRANSFORMATIONS
+──────────────────────────────────────────────────
+  us10y_yield_diff = us10y_yield.diff()
+  us2y_yield_diff = us2y_yield.diff()
+  yield_spread_diff = yield_spread_10y2y.diff()
+  fedfunds_diff = fedfunds.diff()
+  co_10y_yield_diff = co_10y_yield.diff()
+  co_on_interbank_diff = co_on_interbank.diff()
+
+TASK 2 — DROPPED VARIABLES
+──────────────────────────────────────────────────
+  DROPPED: sent_shock_intensity
+  DROPPED: vix_close
+  DROPPED: fomc_release_day
+  DROPPED: sp500_close
+  DROPPED: dxy_close
+  DROPPED: tw_dollar_close
+  DROPPED: tw_dollar_ret
+  DROPPED: brent_close
+  DROPPED: colcap_close
+  DROPPED: usdcop_close
+  RENAMED: us10y_yield → us10y_yield_level  (reference only)
+  RENAMED: us2y_yield → us2y_yield_level  (reference only)
+  RENAMED: yield_spread_10y2y → yield_spread_level  (reference only)
+  RENAMED: fedfunds → fedfunds_level  (reference only)
+  RENAMED: co_10y_yield → co_10y_yield_level  (reference only)
+  RENAMED: co_on_interbank → co_on_interbank_level  (reference only)
+
+TASK 3 — MODEL VARIABLE SETS
+──────────────────────────────────────────────────
+
+  MODEL_A_OLS:
+    sp500_ret
+    sent_mean
+    sent_neg_ratio
+    vix_change
+    dxy_ret
+    brent_ret
+    fedfunds_diff
+    fomc_doc_hawkish
+
+  MODEL_B_VAR:
+    sent_mean
+    sent_neg_ratio
+    fomc_doc_hawkish
+    vix_change
+    sp500_ret
+    dxy_ret
+    colcap_ret
+
+  MODEL_C_GARCH:
+    sp500_vol_30d
+    sent_mean
+    sent_neg_ratio
+    vix_change
+
+  MODEL_D_COLOMBIA:
+    colcap_ret
+    sp500_ret
+    vix_change
+    brent_ret
+    sent_mean
+    sent_neg_ratio
+    usdcop_ret
+    fomc_doc_hawkish
+
+  EVENT_STUDY:
+    sp500_ret
+    colcap_ret
+    usdcop_ret
+    vix_change
+    sent_mean
+    sent_neg_ratio
+    sent_shock_dummy
+    fomc_doc_hawkish
+
+TASK 4 — QUALITY CHECKS
+──────────────────────────────────────────────────
+  Shape      : 1760 rows × 52 columns
+  Date range : 2019-01-02 → 2025-12-31
+  Duplicates : 0
+  All model vars present: YES
+
+NaN counts (model vars):
+  brent_ret                       54 NaN
+  colcap_ret                     123 NaN
+  dxy_ret                          1 NaN
+  fedfunds_diff                    1 NaN
+  fomc_doc_hawkish                 0 NaN
+  sent_mean                        0 NaN
+  sent_neg_ratio                   0 NaN
+  sent_shock_dummy                 0 NaN
+  sp500_ret                        1 NaN
+  sp500_vol_30d                   20 NaN
+  usdcop_ret                     123 NaN
+  vix_change                       1 NaN
+
+TASK 5 — VARIABLE JUSTIFICATION
+──────────────────────────────────────────────────
+  Variable                     Stationary                 VIF  Granger  Models                  Action
+  ────────────────────────────────────────────────────────────────────────────────────────────────────
+  ► brent_ret                   I(0) confirmed            1.15      yes  AOLS, DCOLOMBIA         IN MODEL
+    co_10y_change               I(0) confirmed               —      yes  —                       available
+    co_10y_yield_diff           I(1) — needs differencing → diff  1.08      yes  —                       available
+    co_holiday_fill             —                            —      yes  —                       flag/control
+    co_on_interbank_change      Weak evidence I(0)           —      yes  —                       available
+    co_on_interbank_diff        I(1) — needs differencing → diff  1.78      yes  —                       available
+  ► colcap_ret                  I(0) confirmed            1.31      yes  BVAR, DCOLOMBIA, EVENTSTUDY  IN MODEL
+    colcap_vol_30d              I(0) confirmed            2.70      yes  —                       available
+  ► dxy_ret                     I(0) confirmed            1.22      yes  AOLS, BVAR              IN MODEL
+  ► fedfunds_diff               I(1) — needs differencing → diff  1.74      yes  AOLS                    IN MODEL
+  ► fomc_doc_hawkish            Weak evidence I(0)        3.34      yes  AOLS, BVAR, DCOLOMBIA, EVENTSTUDY  IN MODEL
+    fomc_doc_sent_mean          I(0) confirmed               —      yes  —                       available
+    fomc_doc_sent_neg           —                            —      yes  —                       available
+    fomc_flag                   —                            —      yes  —                       flag/control
+    fomc_is_statement           —                            —      yes  —                       flag/control
+    fomc_min_sent               —                            —      yes  —                       available
+    fomc_n_paragraphs           —                            —      yes  —                       flag/control
+    fomc_rate_decision          —                            —      yes  —                       flag/control
+    fomc_stmt_sent              I(0) confirmed               —      yes  —                       available
+    n_articles                  —                            —      yes  —                       available
+    news_gap                    —                            —      yes  —                       flag/control
+  ► sent_mean                   Weak evidence I(0)        2.87      yes  AOLS, BVAR, CGARCH, DCOLOMBIA, EVENTSTUDY  IN MODEL
+    sent_neg_mean               —                            —      yes  —                       available
+  ► sent_neg_ratio              Weak evidence I(0)           ∞      yes  AOLS, BVAR, CGARCH, DCOLOMBIA, EVENTSTUDY  IN MODEL
+    sent_net_median             —                            —      yes  —                       available
+    sent_neu_mean               —                            —      yes  —                       available
+    sent_pos_mean               —                            —      yes  —                       available
+    sent_pos_ratio              —                            —      yes  —                       available
+  ► sent_shock_dummy            —                         1.37      yes  EVENTSTUDY              IN MODEL
+    sent_std                    Weak evidence I(0)        1.25      yes  —                       available
+  ► sp500_ret                   I(0) confirmed            2.93      yes  AOLS, BVAR, DCOLOMBIA, EVENTSTUDY  IN MODEL
+  ► sp500_vol_30d               I(0) confirmed            4.35      yes  CGARCH                  IN MODEL
+    us10y_change                I(0) confirmed               —      yes  —                       available
+    us10y_yield_diff            I(1) — needs differencing → diff  1.19      yes  —                       available
+    us2y_change                 I(0) confirmed               —      yes  —                       available
+    us2y_yield_diff             I(1) — needs differencing → diff     —      yes  —                       available
+  ► usdcop_ret                  I(0) confirmed            1.03      yes  DCOLOMBIA, EVENTSTUDY   IN MODEL
+    usdcop_vol_30d              I(0) confirmed               —      yes  —                       available
+  ► vix_change                  I(0) confirmed            2.75      yes  AOLS, BVAR, CGARCH, DCOLOMBIA, EVENTSTUDY  IN MODEL
+    yield_spread_diff           —                            —      yes  —                       available
+
+────────────────────────────────────────────────────────────────────────
+FINAL COLUMN ORDER (master_dataset_final.csv):
+────────────────────────────────────────────────────────────────────────
+    1.  date                            
+    2.  sp500_ret                       ◄
+    3.  sp500_vol_30d                   ◄
+    4.  vix_change                      ◄
+    5.  dxy_ret                         ◄
+    6.  brent_ret                       ◄
+    7.  us10y_yield_diff                
+    8.  us2y_yield_diff                 
+    9.  yield_spread_diff               
+   10.  fedfunds_diff                   ◄
+   11.  sent_mean                       ◄
+   12.  sent_neg_ratio                  ◄
+   13.  sent_std                        
+   14.  sent_net_median                 
+   15.  sent_pos_ratio                  
+   16.  sent_shock_dummy                ◄
+   17.  sent_pos_mean                   
+   18.  sent_neg_mean                   
+   19.  sent_neu_mean                   
+   20.  n_articles                      
+   21.  fomc_doc_hawkish                ◄
+   22.  fomc_doc_sent_mean              
+   23.  fomc_doc_sent_neg               
+   24.  fomc_stmt_sent                  
+   25.  fomc_min_sent                   
+   26.  fomc_n_paragraphs               
+   27.  fomc_flag                       
+   28.  fomc_is_statement               
+   29.  fomc_rate_decision              
+   30.  colcap_ret                      ◄
+   31.  colcap_vol_30d                  
+   32.  usdcop_ret                      ◄
+   33.  usdcop_vol_30d                  
+   34.  co_10y_yield_diff               
+   35.  co_on_interbank_diff            
+   36.  co_10y_change                   
+   37.  co_on_interbank_change          
+   38.  co_holiday_fill                 
+   39.  news_gap                        
+   40.  sp500_ret_outlier               
+   41.  colcap_ret_outlier              
+   42.  usdcop_ret_outlier              
+   43.  dxy_ret_outlier                 
+   44.  brent_ret_outlier               
+   45.  us10y_yield_level               
+   46.  us2y_yield_level                
+   47.  yield_spread_level              
+   48.  fedfunds_level                  
+   49.  co_10y_yield_level              
+   50.  co_on_interbank_level           
+   51.  us2y_change                     
+   52.  us10y_change                    
+
+========================================================================
+FILES SAVED
+========================================================================
+  Data Clean & Preprocessing/master_dataset_final.csv
+  Data Clean & Preprocessing/variable_justification.csv
+  Data Clean & Preprocessing/step_3_5_final_report.txt

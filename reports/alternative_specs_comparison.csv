@@ -1,0 +1,15 @@
+Model,Spec,Sentiment var,γ / coef,p-value,AIC / R²,Status
+OLS,Spec 1 (baseline),sent_mean,-0.00029,0.8353,R²=0.6392,BASELINE
+OLS,Spec 2 (dispersion),sent_std,0.00174,0.1401,R²=0.6393,INCONSISTENT
+OLS,Spec 3 (FOMC only),fomc_doc_hawkish,-0.00079,0.7852,R²=0.6389,STRONGER
+OLS,Spec 4 (binary),sent_shock_dummy,-0.00005,0.9187,R²=0.6389,WEAKER
+OLS,Spec 5 (volume),n_articles,-0.00008,0.2944,R²=0.6394,WEAKER
+OLS,Spec 6 (no sent),—,  n/a,  n/a,R²=0.6389,N/A
+VAR,Baseline (sent_mean),sent_mean,GC_p=0.2042,0.2042,FEVD=0.44%,BASELINE
+VAR,Alt A (sent_neg_ratio),sent_neg_ratio,GC_p=0.2073,0.2073,FEVD=0.34%,CONSISTENT
+VAR,Alt B (sent_shock_dummy),sent_shock_dummy,GC_p=0.1352,0.1352,FEVD=0.18%,CONSISTENT
+VAR,Alt C (fomc_doc_hawkish),fomc_doc_hawkish,GC_p=0.9406,0.9406,FEVD=0.01%,WEAKER
+GARCH-X,Spec A: sent_mean,sent_mean,-0.000008,0.0307**,ΔAIC=-1.3,BASELINE
+GARCH-X,Alt A: sent_neg_ratio,sent_neg_ratio,0.000002,0.5342,ΔAIC=-5.5,WEAKER
+GARCH-X,Alt B: fomc_doc_hawkish,fomc_doc_hawkish,0.000073,0.0088***,ΔAIC=-29.1,STRONGER
+GARCH-X,Alt C: sent_shock_dummy,sent_shock_dummy,-0.000003,0.4699,ΔAIC=+2.5,WEAKER

@@ -1,0 +1,76 @@
+event_label,event_name,t0,window,ws,we,series,CAR,N,t_stat,p_value,sig
+E1,COVID Crash,2020-03-09,pre-event,-5,-1,sp500,-0.000602,5,-0.0429,0.9679,
+E1,COVID Crash,2020-03-09,pre-event,-5,-1,colcap,-0.021644,5,-1.7261,0.1594,
+E1,COVID Crash,2020-03-09,pre-event,-5,-1,usdcop,0.000998,5,0.0488,0.9634,
+E1,COVID Crash,2020-03-09,event day,0,0,sp500,-0.082241,1,-13.0949,0.0485,**
+E1,COVID Crash,2020-03-09,event day,0,0,colcap,-0.074332,1,-13.255,0.0479,**
+E1,COVID Crash,2020-03-09,event day,0,0,usdcop,0.008249,1,0.9022,0.5327,
+E1,COVID Crash,2020-03-09,short react,0,5,sp500,-0.220839,6,-14.3553,0.0,***
+E1,COVID Crash,2020-03-09,short react,0,5,colcap,-0.331489,5,-26.4354,0.0,***
+E1,COVID Crash,2020-03-09,short react,0,5,usdcop,0.119717,5,5.8552,0.0042,***
+E1,COVID Crash,2020-03-09,full react,0,10,sp500,-0.29855,11,-14.3329,0.0,***
+E1,COVID Crash,2020-03-09,full react,0,10,colcap,-0.40786,9,-24.2432,0.0,***
+E1,COVID Crash,2020-03-09,full react,0,10,usdcop,0.168494,9,6.1423,0.0003,***
+E1,COVID Crash,2020-03-09,full window,-5,10,sp500,-0.299152,16,-11.9081,0.0,***
+E1,COVID Crash,2020-03-09,full window,-5,10,colcap,-0.429504,14,-20.4694,0.0,***
+E1,COVID Crash,2020-03-09,full window,-5,10,usdcop,0.169492,14,4.954,0.0003,***
+E2,Ukraine Invasion,2022-02-24,pre-event,-5,-1,sp500,-0.05557,5,-2.5828,0.0611,*
+E2,Ukraine Invasion,2022-02-24,pre-event,-5,-1,colcap,0.017249,5,0.5989,0.5815,
+E2,Ukraine Invasion,2022-02-24,pre-event,-5,-1,usdcop,-0.001968,5,-0.1467,0.8904,
+E2,Ukraine Invasion,2022-02-24,event day,0,0,sp500,0.014954,1,1.5542,0.364,
+E2,Ukraine Invasion,2022-02-24,event day,0,0,colcap,-0.006191,1,-0.4806,0.7148,
+E2,Ukraine Invasion,2022-02-24,event day,0,0,usdcop,-0.004139,1,-0.69,0.6155,
+E2,Ukraine Invasion,2022-02-24,short react,0,5,sp500,0.032194,6,1.366,0.2302,
+E2,Ukraine Invasion,2022-02-24,short react,0,5,colcap,0.012362,6,0.3918,0.7113,
+E2,Ukraine Invasion,2022-02-24,short react,0,5,usdcop,-0.022318,6,-1.5187,0.1893,
+E2,Ukraine Invasion,2022-02-24,full react,0,10,sp500,0.008522,11,0.267,0.7949,
+E2,Ukraine Invasion,2022-02-24,full react,0,10,colcap,0.017229,11,0.4033,0.6952,
+E2,Ukraine Invasion,2022-02-24,full react,0,10,usdcop,-0.051653,11,-2.596,0.0267,**
+E2,Ukraine Invasion,2022-02-24,full window,-5,10,sp500,-0.047048,16,-1.2224,0.2404,
+E2,Ukraine Invasion,2022-02-24,full window,-5,10,colcap,0.034478,16,0.6692,0.5135,
+E2,Ukraine Invasion,2022-02-24,full window,-5,10,usdcop,-0.053621,16,-2.2345,0.0411,**
+E3,SVB Collapse,2023-03-10,pre-event,-5,-1,sp500,-0.017048,5,-0.5427,0.6161,
+E3,SVB Collapse,2023-03-10,pre-event,-5,-1,colcap,0.022386,5,0.7688,0.4849,
+E3,SVB Collapse,2023-03-10,pre-event,-5,-1,usdcop,-0.026587,5,-0.9651,0.3892,
+E3,SVB Collapse,2023-03-10,event day,0,0,sp500,-0.014777,1,-1.0519,0.4839,
+E3,SVB Collapse,2023-03-10,event day,0,0,colcap,0.003985,1,0.306,0.8109,
+E3,SVB Collapse,2023-03-10,event day,0,0,usdcop,-0.002184,1,-0.1772,0.8883,
+E3,SVB Collapse,2023-03-10,short react,0,5,sp500,-0.005472,6,-0.159,0.8799,
+E3,SVB Collapse,2023-03-10,short react,0,5,colcap,-0.093111,6,-2.919,0.0331,**
+E3,SVB Collapse,2023-03-10,short react,0,5,usdcop,0.012794,6,0.4239,0.6892,
+E3,SVB Collapse,2023-03-10,full react,0,10,sp500,0.007978,11,0.1712,0.8675,
+E3,SVB Collapse,2023-03-10,full react,0,10,colcap,-0.103669,10,-2.5175,0.0329,**
+E3,SVB Collapse,2023-03-10,full react,0,10,usdcop,-0.012024,10,-0.3086,0.7646,
+E3,SVB Collapse,2023-03-10,full window,-5,10,sp500,-0.009069,16,-0.1614,0.8739,
+E3,SVB Collapse,2023-03-10,full window,-5,10,colcap,-0.081283,15,-1.6117,0.1293,
+E3,SVB Collapse,2023-03-10,full window,-5,10,usdcop,-0.038611,15,-0.8092,0.432,
+E4,Fed Pivot Signal,2022-11-10,pre-event,-5,-1,sp500,-0.001099,5,-0.0316,0.9763,
+E4,Fed Pivot Signal,2022-11-10,pre-event,-5,-1,colcap,-0.001832,4,-0.0619,0.9545,
+E4,Fed Pivot Signal,2022-11-10,pre-event,-5,-1,usdcop,-0.012394,4,-0.4691,0.671,
+E4,Fed Pivot Signal,2022-11-10,event day,0,0,sp500,0.053673,1,3.4555,0.1793,
+E4,Fed Pivot Signal,2022-11-10,event day,0,0,colcap,0.014273,1,0.9648,0.5114,
+E4,Fed Pivot Signal,2022-11-10,event day,0,0,usdcop,-0.00864,1,-0.6541,0.6312,
+E4,Fed Pivot Signal,2022-11-10,short react,0,5,sp500,0.053409,6,1.4038,0.2193,
+E4,Fed Pivot Signal,2022-11-10,short react,0,5,colcap,0.031827,5,0.9622,0.3905,
+E4,Fed Pivot Signal,2022-11-10,short react,0,5,usdcop,0.000948,5,0.0321,0.9759,
+E4,Fed Pivot Signal,2022-11-10,full react,0,10,sp500,0.074598,11,1.4481,0.1782,
+E4,Fed Pivot Signal,2022-11-10,full react,0,10,colcap,0.027042,10,0.5781,0.5774,
+E4,Fed Pivot Signal,2022-11-10,full react,0,10,usdcop,-0.007553,10,-0.1808,0.8605,
+E4,Fed Pivot Signal,2022-11-10,full window,-5,10,sp500,0.073499,16,1.183,0.2552,
+E4,Fed Pivot Signal,2022-11-10,full window,-5,10,colcap,0.025209,14,0.4554,0.6563,
+E4,Fed Pivot Signal,2022-11-10,full window,-5,10,usdcop,-0.019947,14,-0.4036,0.6931,
+E5,Tariff Shock,2025-04-03,pre-event,-5,-1,sp500,-0.006702,5,-0.3305,0.7576,
+E5,Tariff Shock,2025-04-03,pre-event,-5,-1,colcap,0.028672,5,1.4007,0.2339,
+E5,Tariff Shock,2025-04-03,pre-event,-5,-1,usdcop,0.010723,5,0.5285,0.6251,
+E5,Tariff Shock,2025-04-03,event day,0,0,sp500,-0.05044,1,-5.5614,0.1133,
+E5,Tariff Shock,2025-04-03,event day,0,0,colcap,0.013599,1,1.4855,0.3772,
+E5,Tariff Shock,2025-04-03,event day,0,0,usdcop,0.001197,1,0.1319,0.9165,
+E5,Tariff Shock,2025-04-03,short react,0,5,sp500,-0.0728,6,-3.2769,0.022,**
+E5,Tariff Shock,2025-04-03,short react,0,5,colcap,-0.052252,6,-2.3303,0.0672,*
+E5,Tariff Shock,2025-04-03,short react,0,5,usdcop,0.036984,6,1.6641,0.157,
+E5,Tariff Shock,2025-04-03,full react,0,10,sp500,-0.068836,11,-2.2884,0.0451,**
+E5,Tariff Shock,2025-04-03,full react,0,10,colcap,-0.018665,10,-0.6448,0.5351,
+E5,Tariff Shock,2025-04-03,full react,0,10,usdcop,0.048487,10,1.6899,0.1253,
+E5,Tariff Shock,2025-04-03,full window,-5,10,sp500,-0.075538,16,-2.0822,0.0549,*
+E5,Tariff Shock,2025-04-03,full window,-5,10,colcap,0.010006,15,0.2822,0.7819,
+E5,Tariff Shock,2025-04-03,full window,-5,10,usdcop,0.059211,15,1.6849,0.1142,

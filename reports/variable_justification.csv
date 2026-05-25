@@ -1,0 +1,41 @@
+variable,type,source,stationarity,vif_full_set,granger_sig,models,action
+brent_ret,Commodity ret,EIA via Yahoo,I(0) confirmed,1.15,yes,"AOLS, DCOLOMBIA",IN MODEL
+co_10y_change,—,—,I(0) confirmed,—,yes,—,available
+co_10y_yield_diff,CO rate Δ,BanRep,I(1) — needs differencing → diff,1.08,yes,—,available
+co_holiday_fill,Flag,computed,—,—,yes,—,flag/control
+co_on_interbank_change,—,—,Weak evidence I(0),—,yes,—,available
+co_on_interbank_diff,CO O/N rate Δ,BanRep,I(1) — needs differencing → diff,1.78,yes,—,available
+colcap_ret,CO equity,Bolsa de Valores,I(0) confirmed,1.31,yes,"BVAR, DCOLOMBIA, EVENTSTUDY",IN MODEL
+colcap_vol_30d,CO vol,computed 30d std,I(0) confirmed,2.70,yes,—,available
+dxy_ret,US dollar ret,St.Louis FRED,I(0) confirmed,1.22,yes,"AOLS, BVAR",IN MODEL
+fedfunds_diff,Fed rate Δ,St.Louis FRED,I(1) — needs differencing → diff,1.74,yes,AOLS,IN MODEL
+fomc_doc_hawkish,FOMC tone,FOMC docs NLP,Weak evidence I(0),3.34,yes,"AOLS, BVAR, DCOLOMBIA, EVENTSTUDY",IN MODEL
+fomc_doc_sent_mean,FOMC sent,FOMC docs NLP,I(0) confirmed,—,yes,—,available
+fomc_doc_sent_neg,FOMC sent,FOMC docs NLP,—,—,yes,—,available
+fomc_flag,Flag,FOMC calendar,—,—,yes,—,flag/control
+fomc_is_statement,Flag,FOMC calendar,—,—,yes,—,flag/control
+fomc_min_sent,FOMC sent,FOMC docs NLP,—,—,yes,—,available
+fomc_n_paragraphs,Count,FOMC docs NLP,—,—,yes,—,flag/control
+fomc_rate_decision,Flag,FOMC calendar,—,—,yes,—,flag/control
+fomc_stmt_sent,FOMC stmt,FOMC docs NLP,I(0) confirmed,—,yes,—,available
+n_articles,Count,Guardian NLP,—,—,yes,—,available
+news_gap,Flag,computed,—,—,yes,—,flag/control
+sent_mean,Sentiment,Guardian NLP,Weak evidence I(0),2.87,yes,"AOLS, BVAR, CGARCH, DCOLOMBIA, EVENTSTUDY",IN MODEL
+sent_neg_mean,Sentiment,Guardian NLP,—,—,yes,—,available
+sent_neg_ratio,Sentiment,Guardian NLP,Weak evidence I(0),∞,yes,"AOLS, BVAR, CGARCH, DCOLOMBIA, EVENTSTUDY",IN MODEL
+sent_net_median,Sentiment,Guardian NLP,—,—,yes,—,available
+sent_neu_mean,Sentiment,Guardian NLP,—,—,yes,—,available
+sent_pos_mean,Sentiment,Guardian NLP,—,—,yes,—,available
+sent_pos_ratio,Sentiment,Guardian NLP,—,—,yes,—,available
+sent_shock_dummy,Sentiment,Guardian NLP,—,1.37,yes,EVENTSTUDY,IN MODEL
+sent_std,Sentiment,Guardian NLP,Weak evidence I(0),1.25,yes,—,available
+sp500_ret,US return,Yahoo Finance,I(0) confirmed,2.93,yes,"AOLS, BVAR, DCOLOMBIA, EVENTSTUDY",IN MODEL
+sp500_vol_30d,US vol,computed 30d std,I(0) confirmed,4.35,yes,CGARCH,IN MODEL
+us10y_change,—,—,I(0) confirmed,—,yes,—,available
+us10y_yield_diff,US rate Δ,St.Louis FRED,I(1) — needs differencing → diff,1.19,yes,—,available
+us2y_change,—,—,I(0) confirmed,—,yes,—,available
+us2y_yield_diff,US rate Δ,St.Louis FRED,I(1) — needs differencing → diff,—,yes,—,available
+usdcop_ret,COP return,BanRep/Yahoo,I(0) confirmed,1.03,yes,"DCOLOMBIA, EVENTSTUDY",IN MODEL
+usdcop_vol_30d,COP vol,computed 30d std,I(0) confirmed,—,yes,—,available
+vix_change,US risk,CBOE via Yahoo,I(0) confirmed,2.75,yes,"AOLS, BVAR, CGARCH, DCOLOMBIA, EVENTSTUDY",IN MODEL
+yield_spread_diff,Spread Δ,computed,—,—,yes,—,available

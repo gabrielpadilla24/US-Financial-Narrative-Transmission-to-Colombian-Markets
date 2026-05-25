@@ -1,0 +1,82 @@
+================================================================
+ FOMC COMMUNICATIONS PROCESSING REPORT
+================================================================
+
+-- RAW DATASET -----------------------------------------------
+  Total documents in CSV          :    459
+    Statements                    :    221
+    Minutes                       :    238
+  Date range (full dataset)       : 2000-02-02 -> 2026-01-28
+
+-- PROCESSED (2019-2026) -------------------------------------
+  Documents in scope              :    118
+    Statements                    :     60
+    Minutes                       :     58
+  Documents excluded (pre-2019)   :    341
+
+-- DATE DISTINCTION (event vs release) ----------------------
+  Statements : event_date == release_date (same-day)
+  Minutes    : avg lag event -> release : 19.9 days (~3 weeks)
+  Note: Colombian markets react to FOMC release dates,
+  not meeting dates. This distinction is preserved in both
+  output files via event_date and release_date columns.
+
+-- RATE DECISIONS (Statements only) -------------------------
+  Decision      Count       %
+  hold             30   50.0%
+  cut              16   26.7%
+  hike             12   20.0%
+  unknown           2    3.3%
+
+  Statements with unknown rate decision (2):
+    [2020-03-23] The Federal Reserve is committed to use its full range of tools to support the U.S. economy in this  ...
+    [2019-10-04] Consistent with its January 2019 Statement Regarding Monetary Policy Implementation and Balance Shee ...
+
+-- PARAGRAPH STATISTICS --------------------------------------
+  Total paragraphs extracted      :  6,134
+    From Statements               :    317
+    From Minutes                  :  5,817
+  Avg paragraphs / Statement      : 5.3
+  Avg paragraphs / Minute         : 100.3
+
+  Statement paragraph section breakdown:
+    economic_assessment         225
+    policy_decision              36
+    forward_guidance             56
+
+  Minutes paragraph section breakdown:
+    other                        5,387
+    financial_markets              118
+    staff_review_economy           117
+    participants_views              73
+    committee_policy                59
+    staff_review_finance            58
+    staff_projections                5
+
+-- DOCUMENT QUALITY ------------------------------------------
+  Avg words / Statement           :     391
+  Avg words / Minute              :   8,633
+
+-- ANNUAL DISTRIBUTION ---------------------------------------
+  Year     Statements    Minutes
+  2019              9          9
+  2020             10          9
+  2021              8          8
+  2022              8          8
+  2023              8          8
+  2024              8          8
+  2025              8          8
+  2026              1          0
+
+-- OUTPUT FILES ----------------------------------------------
+  fomc_clean.csv       : 118 rows  (one per document)
+  fomc_paragraphs.csv  : 6,134 rows  (one per paragraph)
+  step_1_4_fomc_report.txt : this file
+
+-- NEXT STEP -------------------------------------------------
+  Step 2.1: FinBERT sentiment scoring
+    Input A: corpus_clean.csv      (Guardian -- 17,716 articles)
+    Input B: fomc_paragraphs.csv   (FOMC -- paragraph-level)
+    Alignment key: release_date -> Colombian market trading dates
+
+================================================================

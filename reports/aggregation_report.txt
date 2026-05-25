@@ -1,0 +1,113 @@
+========================================================================
+DAILY SENTIMENT AGGREGATION
+========================================================================
+
+[LOAD] Reading source files...
+  finbert_news_scores : 17,716 rows  | date range: 2019-01-01 → 2025-12-31
+  finbert_fomc_scores : 6,134 rows  | release_date range: 2019-01-30 → 2026-01-28
+  calendar_master     : 1,760 rows  | date range: 2019-01-02 → 2025-12-31
+
+────────────────────────────────────────────────────────────────────────
+TASK 1 — GUARDIAN DAILY AGGREGATION
+────────────────────────────────────────────────────────────────────────
+
+  90th percentile threshold (sent_neg_ratio): 0.9310
+  Shock days (sent_shock_dummy == 1)         : 254
+  Date range covered                         : 2019-01-01 → 2025-12-31
+  Total daily rows                           : 2,536
+
+  10 MOST NEGATIVE GUARDIAN DAYS (lowest sent_mean):
+  Date            sent_mean  sent_neg_ratio  n_articles
+  ────────────── ────────── ─────────────── ───────────
+  2024-05-27        -0.9540          1.0000           1
+  2025-09-06        -0.9227          1.0000           1
+  2023-11-24        -0.9099          1.0000           3
+  2023-10-29        -0.9021          1.0000           1
+  2023-07-08        -0.8683          1.0000           1
+  2021-03-20        -0.8625          1.0000           1
+  2023-08-28        -0.8606          1.0000           1
+  2019-07-07        -0.8361          1.0000           2
+  2019-05-06        -0.8084          1.0000           5
+  2024-08-11        -0.7909          1.0000           1
+
+────────────────────────────────────────────────────────────────────────
+TASK 2 — FOMC DAILY AGGREGATION
+────────────────────────────────────────────────────────────────────────
+
+  2a. Document-level aggregation (paragraphs → one row per doc)...
+  Documents aggregated : 118
+  Statements           : 60
+  Minutes              : 58
+
+  2b. Daily-level FOMC frame (aligned to calendar_master dates)...
+  FOMC release days in calendar : 114
+  Statement release days        : 58
+  Minutes release days          : 57
+
+────────────────────────────────────────────────────────────────────────
+TASK 3 — MERGE ONTO CALENDAR MASTER
+────────────────────────────────────────────────────────────────────────
+
+  Trading days forward-filled (news_gap = 1) : 0
+  (These are calendar days with no Guardian articles)
+
+────────────────────────────────────────────────────────────────────────
+TASK 4 — FINAL NaN AUDIT
+────────────────────────────────────────────────────────────────────────
+
+  Column                        NaN count    NaN %  Status
+  ──────────────────────────── ────────── ────────  ──────────────────────────────
+  sent_mean                             0     0.0%  OK
+  sent_std                              7     0.4%  NaN on single-article days (expected)
+  sent_net_median                       0     0.0%  OK
+  sent_neg_ratio                        0     0.0%  OK
+  sent_pos_ratio                        0     0.0%  OK
+  n_articles                            0     0.0%  OK
+  sent_pos_mean                         0     0.0%  OK
+  sent_neg_mean                         0     0.0%  OK
+  sent_neu_mean                         0     0.0%  OK
+  sent_shock_dummy                      0     0.0%  OK
+  sent_shock_intensity                  0     0.0%  OK
+  fomc_doc_sent_mean                1,646    93.5%  NaN on non-FOMC days (expected)
+  fomc_doc_sent_neg                 1,646    93.5%  NaN on non-FOMC days (expected)
+  fomc_doc_hawkish                      0     0.0%  OK
+  fomc_n_paragraphs                 1,646    93.5%  NaN on non-FOMC days (expected)
+  fomc_stmt_sent                    1,702    96.7%  NaN on non-statement days (expected)
+  fomc_min_sent                     1,703    96.8%  NaN on non-minutes days (expected)
+  fomc_release_day                      0     0.0%  OK
+  news_gap                              0     0.0%  OK
+
+────────────────────────────────────────────────────────────────────────
+TASK 5 — OUTPUTS
+────────────────────────────────────────────────────────────────────────
+
+  Saved: /Users/gabrielpadilla/Desktop/Tesis/Data Clean & Preprocessing/master_sentiment_daily.csv
+  Rows  : 1,760
+  Cols  : 56
+
+  SUMMARY STATS — GUARDIAN DAILY SENTIMENT:
+  sent_mean  : min=-0.9099  mean=-0.3309  max=0.6713
+  sent_neg_ratio : min=0.0000  mean=0.6353  max=1.0000
+  n_articles : min=1  mean=8.3  max=32
+
+  SUMMARY STATS — FOMC DAILY:
+  fomc_doc_sent_mean (FOMC days): mean=-0.0395
+  fomc_doc_hawkish   (FOMC days): mean=0.2311
+
+  10 MOST NEGATIVE GUARDIAN DAYS (verification):
+  Date            sent_mean  sent_neg_ratio  n_articles
+  ────────────── ────────── ─────────────── ───────────
+  2024-05-27        -0.9540          1.0000           1
+  2025-09-06        -0.9227          1.0000           1
+  2023-11-24        -0.9099          1.0000           3
+  2023-10-29        -0.9021          1.0000           1
+  2023-07-08        -0.8683          1.0000           1
+  2021-03-20        -0.8625          1.0000           1
+  2023-08-28        -0.8606          1.0000           1
+  2019-07-07        -0.8361          1.0000           2
+  2019-05-06        -0.8084          1.0000           5
+  2024-08-11        -0.7909          1.0000           1
+
+========================================================================
+STEP 2.2 COMPLETE
+========================================================================

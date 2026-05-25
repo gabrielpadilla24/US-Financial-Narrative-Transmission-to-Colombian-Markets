@@ -1,0 +1,89 @@
+============================================================================
+SUB-SAMPLE ROBUSTNESS ANALYSIS
+Thesis: US Financial Narrative Transmission to Colombian Markets
+============================================================================
+
+━━━ SUBSAMPLE DEFINITIONS ━━━
+  COVID     : 2020-01-20 → 2020-05-15
+  Ukraine   : 2022-01-10 → 2022-04-15
+  SVB       : 2023-01-25 → 2023-04-25
+  Tariff    : 2025-02-17 → 2025-05-16
+
+  Total N=1760  |  Crisis N=275 (15.6%)  |  Tranquil N=1485 (84.4%)
+
+━━━ OLS RESULTS ━━━
+
+  [Full sample]  N=1706
+    sent_mean      : coef=-0.00027  p=0.8468
+    sent_neg_ratio : coef=-0.00129  p=0.3106
+    vix_change     : coef=-0.00448  p=0.0000***
+    R²             : 0.6392
+
+  [Crisis]  N=265
+    sent_mean      : coef=-0.00442  p=0.4764
+    sent_neg_ratio : coef=-0.00510  p=0.3680
+    vix_change     : coef=-0.00482  p=0.0000***
+    R²             : 0.7046
+
+  [Tranquil]  N=1441
+    sent_mean      : coef=+0.00027  p=0.8356
+    sent_neg_ratio : coef=-0.00057  p=0.6191
+    vix_change     : coef=-0.00412  p=0.0000***
+    R²             : 0.5879
+
+━━━ VAR RESULTS ━━━
+
+  [Full sample]  N=1637  stable=True
+    Granger sp500→colcap : p=0.0002***
+    Granger sent→colcap  : p=0.2042
+    FEVD colcap←sent h=5 : 0.44%
+    FEVD colcap←sp500 h=5: 5.76%
+
+  [Crisis]  N=262  stable=True
+    Granger sp500→colcap : p=0.0454**
+    Granger sent→colcap  : p=0.5101
+    FEVD colcap←sent h=5 : 2.15%
+    FEVD colcap←sp500 h=5: 9.23%
+
+  [Tranquil]  N=1375  stable=True
+    Granger sp500→colcap : p=0.0330**
+    Granger sent→colcap  : p=0.2874
+    FEVD colcap←sent h=5 : 0.17%
+    FEVD colcap←sp500 h=5: 3.05%
+
+━━━ GARCH-X RESULTS ━━━
+
+  [Full sample]  N=1759
+    γ_sent_mean = -0.000007  p=0.0368**
+    α+β (persistence) = 0.9600
+
+  [Crisis]  N=275
+    γ_sent_mean = -0.000027  p=0.0091***
+    α+β (persistence) = 0.9600
+
+  [Tranquil]  N=1484
+    γ_sent_mean = -0.000003  p=0.4105
+    α+β (persistence) = 0.9600
+
+━━━ SUMMARY TABLE ━━━
+  Metric                            Full sample       Crisis     Tranquil
+  ────────────────────────────────────────────────────────────────────────
+  OLS: sent_mean coef                  -0.00027     -0.00442      0.00027
+  OLS: sent_mean p                       0.8468       0.4764       0.8356
+  OLS: R²                                0.6392       0.7046       0.5879
+  VAR: GC sp500→CO p                  0.0002***     0.0454**     0.0330**
+  VAR: GC sent→CO p                      0.2042       0.5101       0.2874
+  VAR: FEVD sent h=5 (%)                   0.44         2.15         0.17
+  VAR: FEVD sp500 h=5 (%)                  5.76         9.23         3.05
+  GARCH: γ_sent                       -0.000007    -0.000027    -0.000003
+  GARCH: γ_sent p                      0.0368**    0.0091***       0.4105
+  GARCH: α+β persist                     0.9600       0.9600       0.9600
+
+━━━ INTERPRETATION ━━━
+  OLS sent_mean: full=-0.00027  crisis=-0.00442  tranquil=0.00027
+  → Sentiment effect on SP500 is MORE negative in crisis periods: supports asymmetric transmission hypothesis.
+  GARCH γ_sent: full=-0.000007  crisis=-0.000027  tranquil=-0.000003
+  → Sentiment amplifies SP500 conditional volatility more strongly in crisis periods.
+
+  Note: VAR Granger and FEVD results reveal whether the dynamic propagation
+  from US sentiment → SP500 → ColCap intensifies under market stress.

@@ -1,0 +1,82 @@
+========================================================================
+GARCH MODELS WITH SENTIMENT
+Thesis: US Financial Narrative Transmission to Colombian Markets
+========================================================================
+
+BASELINE GARCH(1,1) — Student-t
+  mu                   coef=0.122146  t=6.876  p=0.0000  ***
+  omega                coef=0.036083  t=3.645  p=0.0003  ***
+  alpha[1]             coef=0.164132  t=6.425  p=0.0000  ***
+  beta[1]              coef=0.816318  t=33.312  p=0.0000  ***
+  nu                   coef=5.993242  t=7.283  p=0.0000  ***
+  α+β = 0.980451
+  LL=-2401.6846  AIC=4813.3691  BIC=4840.7316
+
+GARCH-X SPECS (variance regressors, Normal dist MLE)
+────────────────────────────────────────────────────────────────────────
+
+A: GARCH-X sent_mean
+  omega                  coef=0.015033  t=1.003  p=0.3161  
+  alpha[1]               coef=0.162447  t=7.620  p=0.0000  ***
+  beta[1]                coef=0.797064  t=34.128  p=0.0000  ***
+  sent_mean              coef=-0.116526  t=-2.290  p=0.0220  **
+  α+β=0.959512  LL=-2450.6454  AIC=4911.2908  BIC=4938.6533  LR-p=0.0232
+
+B: GARCH-X sent_neg_ratio
+  omega                  coef=0.011161  t=0.325  p=0.7451  
+  alpha[1]               coef=0.161298  t=7.571  p=0.0000  ***
+  beta[1]                coef=0.801597  t=35.072  p=0.0000  ***
+  sent_neg_ratio         coef=0.060622  t=1.091  p=0.2754  
+  α+β=0.962895  LL=-2452.6201  AIC=4915.2402  BIC=4942.6027  LR-p=0.2721
+
+C: GARCH-X both
+  omega                  coef=0.062102  t=1.496  p=0.1347  
+  alpha[1]               coef=0.159875  t=7.543  p=0.0000  ***
+  beta[1]                coef=0.798051  t=34.185  p=0.0000  ***
+  sent_mean              coef=-0.201007  t=-2.455  p=0.0141  **
+  sent_neg_ratio         coef=-0.116616  t=-1.266  p=0.2055  
+  α+β=0.957926  LL=-2449.8395  AIC=4911.6790  BIC=4944.5140  LR-p=0.0339
+
+D: GARCH-X fomc_hawkish
+  omega                  coef=0.037773  t=4.004  p=0.0001  ***
+  alpha[1]               coef=0.165602  t=7.443  p=0.0000  ***
+  beta[1]                coef=0.798709  t=34.008  p=0.0000  ***
+  fomc_doc_hawkish       coef=0.766192  t=2.745  p=0.0061  ***
+  α+β=0.964311  LL=-2448.3151  AIC=4906.6302  BIC=4933.9927  LR-p=0.0017
+
+E: GARCH-X fomc + sent_mean
+  omega                  coef=0.011294  t=0.767  p=0.4433  
+  alpha[1]               coef=0.166653  t=7.521  p=0.0000  ***
+  beta[1]                coef=0.794151  t=33.236  p=0.0000  ***
+  fomc_doc_hawkish       coef=0.709568  t=2.538  p=0.0112  **
+  sent_mean              coef=-0.094622  t=-1.910  p=0.0562  *
+  α+β=0.960804  LL=-2446.5369  AIC=4905.0739  BIC=4937.9089  LR-p=0.0012
+
+F: GARCH-X fomc + sent_neg_ratio
+  omega                  coef=0.025784  t=0.777  p=0.4371  
+  alpha[1]               coef=0.165900  t=7.448  p=0.0000  ***
+  beta[1]                coef=0.797998  t=33.792  p=0.0000  ***
+  fomc_doc_hawkish       coef=0.747548  t=2.633  p=0.0085  ***
+  sent_neg_ratio         coef=0.020044  t=0.372  p=0.7100  
+  α+β=0.963898  LL=-2448.2496  AIC=4908.4992  BIC=4941.3342  LR-p=0.0069
+
+G: GARCH-X full (all 3)
+  omega                  coef=0.088112  t=2.086  p=0.0369  **
+  alpha[1]               coef=0.162044  t=7.496  p=0.0000  ***
+  beta[1]                coef=0.798745  t=34.232  p=0.0000  ***
+  sent_mean              coef=-0.226538  t=-2.961  p=0.0031  ***
+  sent_neg_ratio         coef=-0.192722  t=-2.056  p=0.0397  **
+  fomc_doc_hawkish       coef=0.802711  t=2.926  p=0.0034  ***
+  α+β=0.960789  LL=-2444.4224  AIC=4902.8448  BIC=4941.1523  LR-p=0.0005
+
+
+MODEL COMPARISON TABLE
+                            Spec       LL     AIC     BIC  alpha+beta  gamma_sm    p_sm gamma_snr   p_snr gamma_fomc  p_fomc    LR_p
+                 Base GARCH(1,1) -2453.22 4916.45 4943.81      0.9636         —       —         —       —          —       —       —
+            A: GARCH-X sent_mean -2450.65 4911.29 4938.65      0.9595 -0.116526   0.022         —       —          —       —  0.0232
+       B: GARCH-X sent_neg_ratio -2452.62 4915.24 4942.60      0.9629         —       —  0.060622  0.2754          —       —  0.2721
+                 C: GARCH-X both -2449.84 4911.68 4944.51      0.9579 -0.201007  0.0141 -0.116616  0.2055          —       —  0.0339
+         D: GARCH-X fomc_hawkish -2448.32 4906.63 4933.99      0.9643         —       —         —       —   0.766192  0.0061  0.0017
+     E: GARCH-X fomc + sent_mean -2446.54 4905.07 4937.91      0.9608 -0.094622  0.0562         —       —   0.709568  0.0112  0.0012
+F: GARCH-X fomc + sent_neg_ratio -2448.25 4908.50 4941.33      0.9639         —       —  0.020044    0.71   0.747548  0.0085  0.0069
+         G: GARCH-X full (all 3) -2444.42 4902.84 4941.15      0.9608 -0.226538  0.0031 -0.192722  0.0397   0.802711  0.0034  0.0005

@@ -1,0 +1,67 @@
+=================================================================
+  SOFT-ONLY AUDIT REPORT
+=================================================================
+  Total soft_only articles : 3,467
+  Total strong articles    : 14,341
+  Total in corpus          : 17,808
+
+─────────────────────────────────────────────────────────────────
+  30 RANDOM SOFT_ONLY HEADLINES (seed=42)
+─────────────────────────────────────────────────────────────────
+   1. Tax our wealth, super-rich tell politicians at Davos
+   2. Carpetright looks to biggest shareholder for £80m sale to stay afloat
+   3. Interserve's largest shareholder issues rescue deal demand
+   4. HSBC to open London ‘wealth centre’ in effort to draw in premier clients
+   5. 'Jack Ma is tamed': How Beijing showed tech entrepreneur who is boss
+   6. Marks & Spencer job cuts highlight how slow company has been to change
+   7. Has CMA been put back in its box after Tyrie's exit? That's how it looks
+   8. Aldi sales reach record £1bn at Christmas as it opens more stores
+   9. Asos slides to huge loss but insists it sees ‘green shoots’
+  10. EasyJet says BA and Ryanair strikes have boosted its profits
+  11. ITV blames knock-on effects of Hollywood strikes for revenue hit
+  12. ‘Neutralising’ Coles: what we learned from Woolworths at the ACCC supermarket hearing
+  13. Marks & Spencer to open 20 large shops, creating 3,400 jobs
+  14. Virgin Australia to cut 750 jobs after $349m full-year loss
+  15. PwC-backed mental health platform was scrapped after $33m government trial launched without open tender
+  16. Bulb’s collapse signals the urgent need for energy market reforms
+  17. Debenhams running out of options as Mike Ashley launches new bid
+  18. Véronique Laury to step down as CEO of struggling Kingfisher
+  19. Aviation's flight towards low emissions only fuels the crisis
+  20. Boohoo sales surge as it pays £5.25m for Oasis and Warehouse brands
+  21. Ad mogul Sir Martin Sorrell: 'I didn't want to retire – I have a point to prove'
+  22. Qantas customer complaints under investigation as ACCC says airline not ‘realistic’ about flights it could serve
+  23. Beware September: five cautionary tales from economic history
+  24. Debenhams confirms it is in talks about borrowing £150m
+  25. Hunt’s budget aims to push people back to work just as the jobs market weakens
+  26. Green steel industry could secure jobs future for Australia's coalmining heartland
+  27. Deliveroo accused of paying drivers below agreed minimum of £12 an hour
+  28. Misconduct claims tipped CBI into ‘near death experience’, says president
+  29. London Stock Exchange denies lowering standards to win Shein IPO
+  30. Sainsbury’s signs deal with food delivery app Just Eat
+
+─────────────────────────────────────────────────────────────────
+  TOP 20 WORDS IN SOFT_ONLY HEADLINES
+─────────────────────────────────────────────────────────────────
+  Rank   Word                       Count
+  1      bn                           270
+  2      covid                        177
+  3      crisis                       125
+  4      sales                        123
+  5      boss                         123
+  6      energy                       109
+  7      shares                       108
+  8      profits                      107
+  9      australia                    102
+  10     pay                          102
+  11     amid                         101
+  12     china                         95
+  13     bank                          94
+  14     out                           91
+  15     jobs                          91
+  16     business                      90
+  17     deal                          90
+  18     owner                         86
+  19     firm                          85
+  20     market                        84
+
+=================================================================

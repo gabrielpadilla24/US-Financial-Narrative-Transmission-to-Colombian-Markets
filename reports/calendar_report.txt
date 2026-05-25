@@ -1,0 +1,199 @@
+==================================================================
+FINANCIAL CALENDAR ALIGNMENT REPORT
+==================================================================
+
+-- TASK 2: CALENDAR GAP ANALYSIS --------------------------------
+  US trading days   (2019-2025) :  1,760
+  COL trading days  (2019-2025) :  1,681
+  Common trading days           :  1,638
+  US open, COL holiday          :    122  (forward-filled)
+  COL open, US closed           :     43  (dropped)
+
+  First 20 -- US open, COL holiday (forward-filled):
+    2019-01-07
+    2019-01-18
+    2019-02-21
+    2019-02-22
+    2019-03-11
+    2019-03-14
+    2019-03-15
+    2019-03-18
+    2019-03-19
+    2019-03-20
+    2019-03-22
+    2019-03-25
+    2019-04-18
+    2019-05-01
+    2019-05-22
+    2019-06-03
+    2019-06-24
+    2019-07-01
+    2019-10-14
+    2019-11-04
+    ... and 102 more
+
+  First 20 -- COL open, US closed (dropped):
+    2019-01-21
+    2019-02-18
+    2019-05-27
+    2019-07-04
+    2019-09-02
+    2019-11-28
+    2020-01-20
+    2020-02-17
+    2020-07-03
+    2020-09-07
+    2020-11-26
+    2021-01-18
+    2021-02-15
+    2021-05-31
+    2021-09-06
+    2021-11-25
+    2021-12-24
+    2022-01-17
+    2022-02-21
+    2022-09-05
+    ... and 23 more
+
+-- TASK 3: ALIGNMENT STRATEGY -----------------------------------
+  Forward-filled Colombia rows (co_holiday_fill=1) :   122
+  Columns forward-filled     : colcap_close, usdcop_close,
+                               co_10y_yield, co_on_interbank
+  Return/vol cols on filled days : left blank (no actual trade)
+  COL-only rows dropped          :    43
+
+-- TASK 4: MERGE VALIDATION -------------------------------------
+  Master calendar rows (= US trading days) :  1,760
+  Duplicate dates                          :      0
+  Date range                               : 2019-01-02 -> 2025-12-31
+  co_holiday_fill = 1 rows                 :    122
+  FOMC release days (fomc_flag=1)          :    114
+  Statement release days                   :     58
+
+  FOMC rate decisions on merged calendar:
+    hold       : 29
+    cut        : 15
+    hike       : 12
+    unknown    : 2
+
+  NaN counts per column (empty = missing value):
+  Column                        NaN count   % of rows
+  sp500_ret                             1        0.1%
+  sp500_vol_30d                        30        1.7%
+  vix_change                            1        0.1%
+  us2y_yield                           13        0.7%
+  us2y_change                          27        1.5%
+  us10y_yield                          13        0.7%
+  us10y_change                         27        1.5%
+  yield_spread_10y2y                   13        0.7%
+  fedfunds                          1,705       96.9%
+  dxy_ret                               1        0.1%
+  tw_dollar_close                      21        1.2%
+  tw_dollar_ret                        43        2.4%
+  brent_close                          27        1.5%
+  brent_ret                            54        3.1%
+  colcap_ret                          123        7.0%
+  colcap_vol_30d                      151        8.6%
+  usdcop_ret                          123        7.0%
+  usdcop_vol_30d                      151        8.6%
+  co_10y_yield                         21        1.2%
+  co_10y_change                       142        8.1%
+  co_on_interbank                      21        1.2%
+  co_on_interbank_change              142        8.1%
+  fomc_rate_decision                1,702       96.7%
+
+-- YEAR DISTRIBUTION (master calendar) --------------------------
+  Year     Trading Days
+  2019              252
+  2020              253
+  2021              252
+  2022              251
+  2023              250
+  2024              252
+  2025              250
+
+-- OUTPUT COLUMNS -----------------------------------------------
+  US market variables (17):
+    sp500_close/ret/vol_30d, vix_close/change,
+    us2y/us10y yield+change, yield_spread_10y2y,
+    fedfunds, dxy_close/ret, tw_dollar_close/ret,
+    brent_close/ret
+  Colombia variables (10):
+    colcap_close/ret/vol_30d, usdcop_close/ret/vol_30d,
+    co_10y_yield/change, co_on_interbank/change
+  Calendar flags (4):
+    co_holiday_fill, fomc_flag,
+    fomc_is_statement, fomc_rate_decision
+
+-- OUTPUT FILES -------------------------------------------------
+  calendar_master.csv          : 1,760 rows x 32 columns
+  step_1_5_calendar_report.txt : this file
+
+-- NEXT STEP ----------------------------------------------------
+  Step 2.1: FinBERT sentiment scoring
+    Guardian corpus_clean.csv (17,716 articles) -> daily sentiment
+    FOMC fomc_paragraphs.csv  (6,134 paragraphs) -> daily sentiment
+    Merge sentiment scores onto calendar_master.csv by date
+
+==================================================================
+
+==================================================================
+  POST-FIX APPLIED (after initial Step 1.5 run)
+==================================================================
+
+FIX 1 -- fedfunds forward-fill
+  fedfunds NaN : 1,705 -> 21
+  Method: carry last observed monthly value forward to each
+  trading day. Standard treatment for policy rate series.
+
+  Unique rate values (with date ranges):
+      Rate    First date     Last date
+    2.4000    2019-02-01    2019-07-31
+    2.4100    2019-03-01    2019-03-29
+    2.4200    2019-04-01    2019-04-30
+    2.3900    2019-05-01    2019-06-28
+    2.1300    2019-08-01    2019-09-30
+    1.8300    2019-10-01    2019-10-31
+    1.5500    2019-11-01    2020-03-31
+    0.0500    2020-04-01    2020-05-29
+    0.0800    2020-06-01    2022-02-28
+    0.0900    2020-07-01    2021-01-29
+    0.0700    2021-03-01    2021-05-28
+    0.1000    2021-07-01    2021-08-31
+    0.2000    2022-03-01    2022-03-31
+    0.3300    2022-04-01    2022-05-31
+    1.2100    2022-06-01    2022-06-30
+    1.6800    2022-07-01    2022-07-29
+    2.3300    2022-08-01    2022-08-31
+    2.5600    2022-09-01    2022-10-31
+    3.7800    2022-11-01    2022-11-30
+    4.1000    2022-12-01    2023-01-31
+    4.5700    2023-02-01    2023-02-28
+    4.6500    2023-03-01    2023-04-28
+    5.0600    2023-05-01    2023-05-31
+    5.0800    2023-06-01    2023-07-31
+    5.3300    2023-08-01    2024-09-30
+    4.8300    2024-10-01    2024-10-31
+    4.6400    2024-11-01    2025-03-31
+    4.3300    2025-04-01    2025-09-30
+    4.0900    2025-10-01    2025-11-28
+    3.7200    2025-12-01    2025-12-31
+
+FIX 2 -- tw_dollar_close gap repair + tw_dollar_ret recompute
+  tw_dollar_close NaN : 21 -> 0
+  tw_dollar_ret NaN   : 43 -> 1
+  Method: forward-fill close prices, recompute pct-change returns.
+  tw_dollar is a US series; gaps are data absences not market closures.
+
+COLUMNS NOT TOUCHED (by design):
+  fomc_rate_decision  -- empty on non-statement days is correct
+  colcap_ret / usdcop_ret -- empty on co_holiday_fill days is correct
+
+BEFORE/AFTER SUMMARY:
+  Column                 NaN before  NaN after
+  fedfunds                    1,705         21
+  tw_dollar_close                21          0
+  tw_dollar_ret                  43          1
+
+
+FEDFUNDS BACKFILL: 21 Jan-2019 rows seeded with 2.4% (Dec-2018 effective rate, same as Feb-2019 first observation). fedfunds NaN = 0.

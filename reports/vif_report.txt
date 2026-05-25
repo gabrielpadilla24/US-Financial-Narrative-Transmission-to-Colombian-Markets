@@ -1,0 +1,97 @@
+======================================================================
+MULTICOLLINEARITY ANALYSIS (VIF)
+Thesis: US Financial Narrative Transmission to Colombian Markets
+Date: 2026-04-07
+Threshold: LOW < 5 | MODERATE 5–10 | HIGH > 10
+======================================================================
+
+────────────────────────────────────────────────────────────
+TASK 2 — FULL CANDIDATE SET
+────────────────────────────────────────────────────────────
+  Complete cases: 1544
+  Variable                         VIF  Flag
+  sent_shock_intensity             inf  HIGH
+  sent_neg_ratio                   inf  HIGH
+  sp500_vol_30d                  4.349  LOW
+  fomc_release_day               3.353  LOW
+  fomc_doc_hawkish               3.340  LOW
+  vix_close                      3.036  LOW
+  sp500_ret                      2.933  LOW
+  sent_mean                      2.869  LOW
+  vix_change                     2.749  LOW
+  colcap_vol_30d                 2.704  LOW
+  co_on_interbank_diff           1.785  LOW
+  fedfunds_diff                  1.735  LOW
+  sent_shock_dummy               1.374  LOW
+  colcap_ret                     1.312  LOW
+  sent_std                       1.250  LOW
+  dxy_ret                        1.215  LOW
+  us10y_yield_diff               1.188  LOW
+  brent_ret                      1.145  LOW
+  co_10y_yield_diff              1.080  LOW
+  usdcop_ret                     1.030  LOW
+
+────────────────────────────────────────────────────────────
+TASK 3 — SENTIMENT ONLY
+────────────────────────────────────────────────────────────
+  Complete cases: 1753
+  Variable                         VIF  Flag
+  sent_neg_ratio                   inf  HIGH
+  sent_shock_intensity             inf  HIGH
+  sent_mean                      2.879  LOW
+  sent_shock_dummy               1.347  LOW
+  sent_std                       1.250  LOW
+  fomc_doc_hawkish               1.005  LOW
+
+────────────────────────────────────────────────────────────
+TASK 4 — US FINANCIAL CONTROLS
+────────────────────────────────────────────────────────────
+  Complete cases: 1661
+  Variable                         VIF  Flag
+  vix_close                      2.929  LOW
+  sp500_vol_30d                  2.849  LOW
+  sp500_ret                      2.828  LOW
+  vix_change                     2.705  LOW
+  dxy_ret                        1.189  LOW
+  us10y_yield_diff               1.177  LOW
+  brent_ret                      1.095  LOW
+  fedfunds_diff                  1.006  LOW
+
+────────────────────────────────────────────────────────────
+TASK 5 — PROBLEMATIC CORRELATION PAIRS (|r| > 0.70)
+────────────────────────────────────────────────────────────
+  sp500_ret × vix_change  →  r = -0.7866
+  sp500_vol_30d × vix_close  →  r = 0.7807
+  sp500_vol_30d × colcap_vol_30d  →  r = 0.7907
+  sent_mean × sent_neg_ratio  →  r = -0.7796
+  sent_mean × sent_shock_intensity  →  r = -0.7796
+  sent_neg_ratio × sent_shock_intensity  →  r = 1.0
+  fomc_doc_hawkish × fomc_release_day  →  r = 0.8355
+
+────────────────────────────────────────────────────────────
+TASK 6 — FINAL VARIABLE SETS BY MODEL
+────────────────────────────────────────────────────────────
+
+  MODEL A — OLS (dep: sp500_ret)
+  Variables: sp500_vol_30d, vix_change, dxy_ret, brent_ret, us10y_yield_diff, fedfunds_diff, sent_mean
+  Max VIF: 1.172
+
+  MODEL B — VAR System
+  Variables: sp500_ret, vix_change, dxy_ret, brent_ret, fedfunds_diff, us10y_yield_diff, colcap_ret, usdcop_ret, co_10y_yield_diff, sent_mean, sent_neg_ratio
+  Max VIF: 2.900
+  Cholesky order: fedfunds_diff → us10y_yield_diff → vix_change → sp500_ret → dxy_ret → brent_ret → sent_mean → sent_neg_ratio → colcap_ret → usdcop_ret → co_10y_yield_diff
+
+  MODEL C — GARCH (dep: sp500_vol_30d)
+  Variables: sp500_ret, vix_change, us10y_yield_diff, fedfunds_diff, dxy_ret, sent_mean, sent_neg_ratio
+  Max VIF: 2.741
+
+  MODEL D — Colombia Transmission (dep: colcap_ret)
+  Variables: sp500_ret, vix_change, brent_ret, dxy_ret, fedfunds_diff, us10y_yield_diff, usdcop_ret, co_10y_yield_diff, sent_mean, sent_neg_ratio
+  Max VIF: 2.807
+
+────────────────────────────────────────────────────────────
+FILES SAVED:
+  vif_analysis.csv
+  final_variable_sets.csv
+  correlation_matrix_candidates.csv
+  step_3_4_vif_report.txt

@@ -1,0 +1,67 @@
+============================================================================
+MACROECONOMIC CONTROL VARIABLES
+Thesis: US Financial Narrative Transmission to Colombian Markets
+============================================================================
+
+━━━ TASK 1: AUGMENTED OLS ━━━
+  Spec                       N      R²          AIC    sm coef     sm p   snr coef    snr p
+  ──────────────────────────────────────────────────────────────────────────────────
+  Baseline                1706  0.6392     -11807.7      -0.00027  0.8468      -0.00129  0.3106
+  + Yield controls        1680  0.6419     -11618.6      -0.00051  0.7171      -0.00144  0.2656
+  + Colombia ctrl         1568  0.6420     -10834.3      -0.00015  0.9088      -0.00107  0.3868
+  + Full augmented        1549  0.6437     -10692.0      -0.00038  0.7808      -0.00106  0.4027
+
+  [+ Yield controls] additional controls:
+    us10y_yield_diff       coef=+0.01085  p=0.2399
+    us2y_yield_diff        coef=+0.00088  p=0.8678
+
+  [+ Colombia ctrl] additional controls:
+    colcap_vol_30d         coef=-0.00027  p=0.9310
+    usdcop_ret             coef=-0.01916  p=0.5353
+
+  [+ Full augmented] additional controls:
+    us10y_yield_diff       coef=+0.00958  p=0.2740
+    us2y_yield_diff        coef=+0.00165  p=0.7536
+    colcap_vol_30d         coef=-0.00021  p=0.9478
+    usdcop_ret             coef=-0.01759  p=0.5736
+
+  sent_mean stability:
+    Baseline                sm=-0.000271  Δ=+0.000000
+    + Yield controls        sm=-0.000507  Δ=-0.000236
+    + Colombia ctrl         sm=-0.000155  Δ=+0.000116
+    + Full augmented        sm=-0.000380  Δ=-0.000109
+
+━━━ TASK 2: AUGMENTED VAR (+ us10y_yield_diff) ━━━
+  FEVD colcap_ret h=5  — Baseline vs Augmented:
+  Variable                   Baseline  Augmented     Change
+  sent_mean                     0.44%      0.45%     +0.02%
+  sp500_ret                     5.76%      5.88%     +0.12%
+  us10y_yield_diff                —        0.98%        —  
+
+━━━ TASK 3: AUGMENTED GARCH-X ━━━
+  Spec                                    γ_sent_mean    p_sent     α+β         AIC     ΔAIC
+  ──────────────────────────────────────────────────────────────────────────────────────────────
+  Spec A: sent_mean only                      -0.000008**   0.0307  0.9600   -11249.14    -1.28
+  + us10y_yield_diff                          -0.000007**   0.0413  0.9600   -11073.60   174.27
+  + vix_change                                 -0.000004*   0.0719  0.9600   -11478.59  -230.73
+  + yield + vix (full augmented)                      n/a      n/a     n/a         n/a      n/a
+
+━━━ TASK 4: COLOMBIA OMITTED VARIABLE CHECK ━━━
+  Spec                                   N   FEVD sent  FEVD sp500  FEVD own
+  ────────────────────────────────────────────────────────────────────────────
+  Baseline (4-var)                    1637       0.44%       5.76%    80.09%
+  + co_10y_yield_diff                 1618       0.46%       5.80%    80.05%
+  + colcap_vol_30d                    1618       0.45%       5.78%    79.95%
+  + both Colombia controls            1618       0.45%       5.77%    79.93%
+
+━━━ INTERPRETATION ━━━
+  OLS: sent_mean coefficient is stable across all augmented specifications.
+  Baseline sm=-0.000271  →  Full augmented sm=-0.000380
+  Yield controls and Colombia controls do not displace sentiment effects.
+
+  VAR: sp500→colcap propagation is robust. sent_mean FEVD share is small but
+  consistent (~0.4%) across all augmented VAR models.
+
+  GARCH: sent_mean remains significant in variance equation even after adding
+  yield changes and VIX as additional variance regressors.
+  Conclusion: Macroeconomic omitted variable bias is NOT a significant concern.

@@ -1,0 +1,7 @@
+variable,r_sp500_contemp,r_sp500_lag1,r_sp500_lag2,r_colcap_contemp,mean_abs_r,strong_flag,recommendation
+sent_mean,0.0775,0.0749,0.0207,0.0639,0.0592,YES,INCLUDE
+sent_std,0.0606,0.072,0.0403,0.0548,0.0569,,WEAK
+sent_neg_ratio,-0.0801,-0.058,-0.0098,-0.0467,0.0486,YES,INCLUDE
+sent_shock_intensity,-0.0801,-0.058,-0.0098,-0.0467,0.0486,YES,INCLUDE
+sent_shock_dummy,-0.0043,-0.013,-0.033,0.0184,0.0172,,WEAK
+fomc_doc_hawkish,0.0301,-0.0126,0.0116,0.0107,0.0162,,WEAK

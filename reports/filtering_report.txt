@@ -1,0 +1,33 @@
+============================================================
+  GUARDIAN CORPUS FILTERING REPORT
+============================================================
+  Input articles  :   76,124
+  Kept articles   :   17,808  (23.4% retained)
+  Dropped (date)  :        0
+  Dropped (section):       0
+  Dropped (keyword):  56,122
+  Dropped (UK noise):  2,194  (soft-only + UK domestic signal)
+
+FILTER REASON BREAKDOWN (kept)
+----------------------------------------
+  Strong keyword match : 14,341
+  Soft keyword only    :  3,467  (business/money only)
+
+SECTION BREAKDOWN
+----------------------------------------
+  Section                  Total    Kept      %
+  business                22,209  12,958  58.3%
+  us-news                 20,480   2,444  11.9%
+  world                   33,435   2,406   7.2%
+
+ARTICLES PER YEAR (final corpus)
+----------------------------------------
+  2019: 2,016
+  2020: 2,772
+  2021: 2,160
+  2022: 3,164
+  2023: 2,534
+  2024: 2,294
+  2025: 2,868
+
+============================================================

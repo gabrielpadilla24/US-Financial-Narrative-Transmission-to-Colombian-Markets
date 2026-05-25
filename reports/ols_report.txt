@@ -1,0 +1,43 @@
+======================================================================
+OLS BASELINE REGRESSION REPORT
+Thesis: US Financial Narrative Transmission to Colombian Markets
+======================================================================
+
+Dependent Variable : sp500_ret
+Observations       : 1706
+R-squared          : 0.6392
+Adjusted R-squared : 0.6378
+F-statistic (HAC)  : 104.3593  p-value: 0.0000
+AIC                : -11807.71
+BIC                : -11764.17
+
+Variable                   Coef     HAC SE   t-stat    p-val     CI_low    CI_high
+--------------------------------------------------------------------------------
+const                   0.00128    0.00054    2.367   0.0179    0.00022    0.00233 **
+sent_mean              -0.00027    0.00140   -0.193   0.8468   -0.00302    0.00248 
+sent_neg_ratio         -0.00129    0.00127   -1.014   0.3106   -0.00377    0.00120 
+vix_change             -0.00448    0.00023  -19.665   0.0000   -0.00493   -0.00403 ***
+dxy_ret                -0.35538    0.07892   -4.503   0.0000   -0.51006   -0.20069 ***
+brent_ret               0.02804    0.00887    3.162   0.0016    0.01066    0.04542 ***
+fedfunds_diff           0.00463    0.00572    0.809   0.4185   -0.00658    0.01584 
+fomc_doc_hawkish       -0.00073    0.00287   -0.255   0.7983   -0.00637    0.00490 
+
+Significance: *** p<0.01  ** p<0.05  * p<0.10
+
+─── DIAGNOSTIC TESTS ───
+Breusch-Pagan (Heteroskedasticity): LM=9.3341, p=0.2295
+Durbin-Watson (Autocorrelation)   : DW=2.0796
+Jarque-Bera (Normality)           : JB=30654.9379, p=0.0000
+RESET (Functional Form)           : F=2.6141, p=0.1061
+
+─── ECONOMIC INTERPRETATION ───
+1 SD sent_mean      → -0.39% of sp500_ret std dev
+1 SD sent_neg_ratio → -2.03% of sp500_ret std dev
+1 SD vix_change     → -76.20% of sp500_ret std dev (benchmark)
+
+─── SPECIFICATION COMPARISON ───
+             Spec    N     R2  Adj_R2       AIC       BIC  coef_sent_mean  pval_sent_mean  coef_sent_neg_ratio  pval_sent_neg_ratio
+          A: Full 1706 0.6392  0.6378 -11807.71 -11764.17       -0.000271          0.8468            -0.001285               0.3106
+       B: No FOMC 1706 0.6392  0.6380 -11809.63 -11771.54       -0.000292          0.8353            -0.001303               0.3036
+C: neg_ratio only 1706 0.6392  0.6380 -11809.68 -11771.59             NaN             NaN            -0.001091               0.1380
+D: sent_mean only 1706 0.6391  0.6378 -11808.96 -11770.87        0.000829          0.3094                  NaN                  NaN

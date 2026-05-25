@@ -1,0 +1,11 @@
+Metric,Full sample,Crisis,Tranquil
+OLS: sent_mean coef,-0.00027,-0.00442,0.00027
+OLS: sent_mean p,0.8468,0.4764,0.8356
+OLS: R²,0.6392,0.7046,0.5879
+VAR: GC sp500→CO p,0.0002,0.0454,0.0330
+VAR: GC sent→CO p,0.2042,0.5101,0.2874
+VAR: FEVD sent h=5 (%),0.44,2.15,0.17
+VAR: FEVD sp500 h=5 (%),5.76,9.23,3.05
+GARCH: γ_sent,-0.000007,-0.000027,-0.000003
+GARCH: γ_sent p,0.0368,0.0091,0.4105
+GARCH: α+β persist,0.9600,0.9600,0.9600

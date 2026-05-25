@@ -1,0 +1,29 @@
+========================================================================
+GARCH MODELS WITH SENTIMENT — THESIS REPORT
+========================================================================
+
+1. ARCH EFFECTS TEST
+   Ljung-Box on squared returns:
+        lb_stat      lb_pvalue
+5   1280.257064  1.209185e-274
+10  1884.648667   0.000000e+00
+
+2. GARCH(1,1) BASELINE (Student-t)
+   N = 1759  |  Sample: 2019-01-03 to 2025-12-31
+   ω=0.036083  α=0.164132  β=0.816318
+   α+β=0.980451  half-life≈35.1 days
+   LL=-2401.6846  AIC=4813.3691  BIC=4840.7316
+
+3. GARCH-X SENTIMENT RESULTS
+   Spec                                           γ        p     LR-p  note
+   ──────────────────────────────────────────────────────────────────────
+   A: GARCH-X sent_mean (sent_mean)       -0.116526   0.0220   0.0232  ** sign OK
+   B: GARCH-X sent_neg_ratio (sent_neg_ratio)     0.060622   0.2754   0.2721   sign OK
+   C: GARCH-X both (sent_mean)            -0.201007   0.0141   0.0339  ** sign OK
+   C: GARCH-X both (sent_neg_ratio)       -0.116616   0.2055   0.0339   unexpected sign
+
+4. KEY FINDING
+   Best AIC spec: G: GARCH-X full (all 3)  (AIC=4902.84)
+   Sentiment in variance equation: statistical significance depends
+   on specification — interpret with caution.
+   Primary channel: GARCH(1,1) persistence α+β≈0.9805 drives most variance dynamics.
