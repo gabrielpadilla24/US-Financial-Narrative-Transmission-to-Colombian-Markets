@@ -32,3 +32,8 @@ Thumbs.db
 # IDE
 .vscode/
 .idea/
+
+
+data/processed/corpus_clean.csv
+data/processed/corpus_filtered.csv
+data/processed/corpus_filtered_tagged.csv
